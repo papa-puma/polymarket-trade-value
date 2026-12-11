@@ -28,10 +28,19 @@ and the result files behind them.
 │   ├── labels/, models/     labeled markets and the classifier used for market categories
 │   └── intermediate/        market tags, and the counts of fills before the sample cut
 ├── output/letter/           result files behind every table and figure (CSV, JSON)
-├── research/letter/         tables (LaTeX) and figures (PDF) as the paper prints them
+├── research/letter/         manuscript and online appendix (LaTeX, PDF), their tables and figures
 ├── docs/pipeline.md         every step: inputs, outputs, columns, rules
 └── tests/
 ```
+
+## The paper
+
+`research/letter/main.pdf` is the manuscript and `research/letter/supplement.pdf` the online appendix.
+`make paper` builds both from the LaTeX sources in the same folder. They use the class `cas-sc` of
+Elsevier's CAS bundle, which is part of TeX Live. No number in the text is typed by hand: every number is
+a macro from `research/letter/numbers.tex`, and the tables and figures are the generated files listed
+below. `make exhibits` writes all of them from the result files. Building the PDFs needs a LaTeX
+installation with `latexmk`.
 
 ## Requirements
 

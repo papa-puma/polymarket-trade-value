@@ -1,0 +1,127 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{When the value arrives}
+
+Table~\ref{tab:term} follows all fills. One day after a fill the price has delivered
+$\PoliticsDeliveredOned$ percent of the gross value at resolution
+$[\PoliticsDeliveredOnedLo, \PoliticsDeliveredOnedHi]$. At horizons up to one hour,
+where equity markets measure markouts, it has delivered less than one percent. Without
+the markets that end between October 2024 and January 2025, which hold
+$\PoliticsElectionShareValue$ percent of the gross value, the share after one day is
+$\PoliticsExqDeliveredOned$ percent
+$[\PoliticsExqDeliveredOnedLo, \PoliticsExqDeliveredOnedHi]$. After one month the share
+is $\PoliticsDeliveredOnemo$ percent, of which $\PoliticsEndedOnemo$ points come from
+markets that have ended by then.
+
+\insertfloat{Table~\ref{tab:term}}
+
+\subsection{The record predicts the markout}
+
+Table~\ref{tab:record} sorts fills by the record of the taker before the fill. From
+takers with losses of \$1{,}000 to \$10{,}000 to takers with gains of \$100{,}000 or
+more, the markout rises with the record at every horizon up to one week (online
+appendix, Figure~S1). One day after a fill, the price has moved
+$\PoliticsAbsNewMarkoutOned$ cents against takers without a record and
+$\PoliticsMainEventGainBigMarkoutOned$ cents in favor of the top group. The gap between
+the two groups is $\PoliticsSpreadMainEventMarkoutOned$ cents
+$[\PoliticsSpreadMainEventMarkoutOnedLo, \PoliticsSpreadMainEventMarkoutOnedHi]$. It is
+$\PoliticsSpreadMainEventMarkoutOnem$ cents
+$[\PoliticsSpreadMainEventMarkoutOnemLo, \PoliticsSpreadMainEventMarkoutOnemHi]$ after
+one minute.
+
+\insertfloat{Table~\ref{tab:record}}
+
+The gap is not mechanical (online appendix, Table~S5). On fills that the taker does not
+follow up within the horizon it is $\PoliticsSpreadOwnfreeEventMarkoutOnem$ cents
+$[\PoliticsSpreadOwnfreeEventMarkoutOnemLo, \PoliticsSpreadOwnfreeEventMarkoutOnemHi]$
+after one minute and $\PoliticsSpreadOwnfreeEventMarkoutOned$ cents
+$[\PoliticsSpreadOwnfreeEventMarkoutOnedLo, \PoliticsSpreadOwnfreeEventMarkoutOnedHi]$
+after one day. Within the same event and band of order size the gap after one day is
+$\PoliticsSpreadSizeEventMarkoutOned$ cents
+$[\PoliticsSpreadSizeEventMarkoutOnedLo, \PoliticsSpreadSizeEventMarkoutOnedHi]$, and
+for takers without a record the markout falls as the order grows. Within the same
+market and day the gap is $\PoliticsSpreadWithinEventMarkoutOned$ cents
+$[\PoliticsSpreadWithinEventMarkoutOnedLo, \PoliticsSpreadWithinEventMarkoutOnedHi]$.
+Without the ten largest of the $\PoliticsTakersGainBig$ takers of the top group it is
+$\PoliticsSpreadNotopEventMarkoutOned$ cents
+$[\PoliticsSpreadNotopEventMarkoutOnedLo, \PoliticsSpreadNotopEventMarkoutOnedHi]$.
+The markout of the top group is positive, which the spread between bid and ask cannot
+produce for a taker.
+
+\subsection{Past volume and past profit}
+\label{sec:parts}
+
+The top group differs from the takers without a record in two ways. Its takers have
+gained, and they have traded far more: $\PoliticsVolumeTopHeavy$ percent of its
+contracts come from takers with a past volume of \$1 million or more.
+Figure~\ref{fig:volume} and the last two rows of Table~\ref{tab:record} separate the
+two parts of the record.
+
+\insertfloat{Figure~\ref{fig:volume}}
+
+Past volume predicts the markout when the sign of the record is held fixed. Within the
+same event and sign, takers with a past volume of \$1 million or more are ahead of
+takers with less by $\PoliticsSpreadSamesignEventMarkoutOnem$ cents
+$[\PoliticsSpreadSamesignEventMarkoutOnemLo, \PoliticsSpreadSamesignEventMarkoutOnemHi]$
+after one minute and $\PoliticsSpreadSamesignEventMarkoutOned$ cents
+$[\PoliticsSpreadSamesignEventMarkoutOnedLo, \PoliticsSpreadSamesignEventMarkoutOnedHi]$
+after one day. Among takers with past losses alone the gap is
+$\PoliticsSpreadSamesignlossEventMarkoutOnem$ cents
+$[\PoliticsSpreadSamesignlossEventMarkoutOnemLo, \PoliticsSpreadSamesignlossEventMarkoutOnemHi]$
+and $\PoliticsSpreadSamesignlossEventMarkoutOned$ cents
+$[\PoliticsSpreadSamesignlossEventMarkoutOnedLo, \PoliticsSpreadSamesignlossEventMarkoutOnedHi]$.
+Past profit predicts the markout when past volume is held fixed. Within the same event
+and band of past volume, takers with past gains are ahead of takers with past losses by
+$\PoliticsSpreadSamevolEventMarkoutOnem$ cents
+$[\PoliticsSpreadSamevolEventMarkoutOnemLo, \PoliticsSpreadSamevolEventMarkoutOnemHi]$
+after one minute and $\PoliticsSpreadSamevolEventMarkoutOned$ cents
+$[\PoliticsSpreadSamevolEventMarkoutOnedLo, \PoliticsSpreadSamevolEventMarkoutOnedHi]$
+after one day.
+
+At resolution both gaps point the same way, $\PoliticsSpreadSamesignEventValue$ cents
+$[\PoliticsSpreadSamesignEventValueLo, \PoliticsSpreadSamesignEventValueHi]$ for past
+volume and $\PoliticsSpreadSamevolEventValue$ cents
+$[\PoliticsSpreadSamevolEventValueLo, \PoliticsSpreadSamevolEventValueHi]$ for past
+profit. Neither interval excludes zero when the comparison is made within markets that
+end on the same day and these days are resampled (online appendix, Table~S6).
+
+\subsection{What the price holds}
+
+The gap in the value at resolution between the top group and the takers without a
+record is $\PoliticsSpreadMainEventValue$ cents
+$[\PoliticsSpreadMainEventValueLo, \PoliticsSpreadMainEventValueHi]$. Its interval
+includes zero when all markets that end on the same day form one cluster,
+$[\PoliticsSpreadMainDayValueLo, \PoliticsSpreadMainDayValueHi]$, and without the ten
+largest accounts,
+$[\PoliticsSpreadNotopEventValueLo, \PoliticsSpreadNotopEventValueHi]$.
+
+\insertfloat{Figure~\ref{fig:gaps}}
+
+Does the price at a horizon hold what the record says? One minute after the fill, it
+does not. The gap in the markout grows by $\PoliticsSpreadMainEventDriftOnemOneh$ cents
+$[\PoliticsSpreadMainEventDriftOnemOnehLo, \PoliticsSpreadMainEventDriftOnemOnehHi]$
+within the next hour, and the gap in the remainder after one minute is
+$\PoliticsSpreadMainEventRemainderOnem$ cents
+$[\PoliticsSpreadMainEventRemainderOnemLo, \PoliticsSpreadMainEventRemainderOnemHi]$
+(Figure~\ref{fig:gaps}). After one day the gap in the remainder is
+$\PoliticsSpreadMainEventRemainderOned$ cents
+$[\PoliticsSpreadMainEventRemainderOnedLo, \PoliticsSpreadMainEventRemainderOnedHi]$,
+and the gap in the markout grows by $\PoliticsSpreadMainEventDriftOnedOnew$ cents
+$[\PoliticsSpreadMainEventDriftOnedOnewLo, \PoliticsSpreadMainEventDriftOnedOnewHi]$ in
+the following week (online appendix, Table~S10). Neither is distinguishable from zero,
+but both intervals admit a gap as large as the gap in the markout after one day.
+Without the months of the 2024 election the gap in the markout still grows in the
+following week, by $\PoliticsSpreadExqFourEventDriftOnedOnew$ cents
+$[\PoliticsSpreadExqFourEventDriftOnedOnewLo, \PoliticsSpreadExqFourEventDriftOnedOnewHi]$.
+
+\subsection{Robustness and other markets}
+
+The gap between the top group and the takers without a record after one day and the two
+gaps of Section~\ref{sec:parts} also hold without the months of the 2024 election, for
+fill prices between 10 and 90 cents and when the days on which markets end are resampled
+(online appendix, Tables~S5 and~S6). In cryptocurrency markets both parts of the record predict the
+markout after one minute and after one day. In sports markets they predict it in the
+first hour only, and the gap between the top group and the takers without a record is
+not distinguishable from zero after one day or at resolution (online appendix,
+Section~S2).

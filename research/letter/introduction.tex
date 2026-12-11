@@ -1,0 +1,55 @@
+\section{Introduction}
+\label{sec:introduction}
+
+What is a trade worth, and when does the price show it? In equity markets the question
+has no direct answer, because a share never pays a final value. The value of a trade
+is read from the price a few seconds or minutes later, the markout, and the horizon
+chosen changes the answer \citep{conradWahal2020}. Prediction markets remove the
+constraint. A contract pays one dollar or nothing, so the value of every trade at
+resolution is observed, as it is for sports bets \citep{moskowitz2021}. On Polymarket
+the ledger also names the account behind every trade, so the past trades of every
+investor are public.
+
+We split the value of a trade, exactly and without a model, into the
+markout, the part that the price has delivered within a fixed time after the trade, and
+the remainder, which arrives later. We compute the split for
+$\nPoliticsFillsM$ million trades in political markets between 2023 and 2026, at six
+horizons from one minute to one month, and sort the trades by what the ledger shows
+about the investor before the trade.
+
+The public record of an investor predicts where the price goes after the investor's
+trade. One day after a trade, the price has moved $\PoliticsAbsNewMarkoutOned$ cents
+per contract against investors with fewer than five resolved markets and
+$\PoliticsMainEventGainBigMarkoutOned$ cents in favor of investors with past gains of
+\$100{,}000 or more. The gap is visible after one minute, and the investor's own later
+trades, the size of the order and the market and day of the trade do not produce it.
+Two parts of the record predict the price move, each with the other held fixed: how
+much an investor has traded, and whether the past trades made money.
+
+The split also shows how much of this the price holds. One minute after a trade, the
+remainder still differs between investors with large past gains and investors without
+a record. After one
+day we cannot reject that it is the same, although the test is weak. For all trades
+together, the price delivers $\PoliticsDeliveredOned$ percent of the gross value at
+resolution within a day.
+
+Our contribution is to show, trade by trade and against observed outcomes, that what a
+public ledger records about an investor predicts the price move after the investor's
+trades. We also measure how much of it the price has absorbed. The split follows
+\citet{moskowitz2021}, who divides the return of a sports bet at the close of betting.
+\citet{akey2026quotes} split the spread on this venue into realized spread and price
+impact for up to one hour, without regard to who trades. \citet{elMakhtoum2026} finds
+that a follower of wallets selected at a point in time earns about zero before fees one
+minute later, and notes that the wallets' own price impact and information look the
+same in his data. We leave out trades that the investor follows up, and we follow the
+price to the outcome.
+\citet{gomezCram2026} regress the next price change and the final outcome on the order
+imbalance of trader groups. Related work measures profit against the outcome
+\citep{akey2026wins, bartlettOHara2026}, classifies wallets by returns after one to two
+days \citep{goldsteinLiWang2026}, splits the spread at five minutes
+\citep{dubach2026direction}, values purchases at extreme prices at several horizons
+\citep{cardozoRivero2026} or studies how fast prices respond to news
+\citep{flynnTarkom2025, aktugTorul2026inertia}. Studies of informed trading in digital
+asset markets infer the informed from trade size
+\citep{fengWangZhang2018, natashekaraSampath2024}, while here the ledger names the
+investor.

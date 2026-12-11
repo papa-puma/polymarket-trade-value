@@ -1,0 +1,63 @@
+%% Settings shared by the manuscript (main.tex) and the online appendix (supplement.tex).
+%% Each block names the rule of the guide for authors that it serves.
+
+%% Author-year citations. The journal cites three or more authors as "et al." from the
+%% first citation on, so the template's option "longnamesfirst" is not used.
+\usepackage[authoryear]{natbib}
+
+%% Guide for authors: the document has the same font and black text throughout.
+%% The template colors links dark gray, so they are set to black here.
+\hypersetup{allcolors=black}
+
+%% Reference list as in the examples of the guide for authors: the DOI as a link
+%% (https://doi.org/...) and a bare address for web references.
+\newcommand{\DOIprefix}{}
+\providecommand{\doi}{}
+\renewcommand{\doi}[1]{\url{https://doi.org/#1}}
+\newcommand{\URLprefix}{}
+
+%% Guide for authors: a data set in the reference list carries the tag [dataset].
+%% The tag is printed in the reference list only, not in citations.
+%% The command is robust, so that it reaches the citation labels unexpanded.
+\DeclareRobustCommand{\datasettag}{}
+\AtBeginEnvironment{thebibliography}{\DeclareRobustCommand{\datasettag}{[dataset]~}}
+
+%% The class takes the envelope icon next to the e-mail address from the file
+%% "thumbnails/cas-email.jpeg" of the TeX installation. The submission system accepts
+%% no subfolders. If TeX does not find that file, the copy in this folder is used.
+\makeatletter
+\newif\ifletter@icon
+\IfFileExists{thumbnails/cas-email.jpeg}{\letter@icontrue}{\letter@iconfalse}
+\ifletter@icon\else
+  \let\letter@includegraphics\includegraphics
+  \renewcommand{\includegraphics}[2][]{%
+    \ifstrequal{#2}{thumbnails/cas-email.jpeg}%
+      {\letter@includegraphics[#1]{cas-email.jpeg}}%
+      {\letter@includegraphics[#1]{#2}}}
+\fi
+\makeatother
+
+%% The class prints a line "ORCID(s):" on the first page even when no author has an
+%% ORCID iD in this file. This is the command of the class (cas-common.sty) with one
+%% addition: the line is printed only if at least one iD is given.
+\ExplSyntaxOn
+\RenewDocumentCommand \printorcid { }
+  {
+    \seq_if_empty:NF \g_stm_orcid_seq
+      {
+        \group_begin:
+          \tex_let:D \thefootnote \relax
+          \footnotetext
+            {
+              \raggedright
+              \textsc{orcid}(s):\c_space_token
+              \seq_use:Nn \g_stm_orcid_seq { ;~ }
+            }
+        \group_end:
+      }
+  }
+\ExplSyntaxOff
+
+%% Place of a table or figure in the text. Guide for authors: tables and figures at the
+%% end of the paper, "with the location of the table, or figure, specified in the paper".
+\newcommand{\insertfloat}[1]{\begin{center}(Insert #1 here)\end{center}}

@@ -1,4 +1,4 @@
-.PHONY: setup check-data intermediates panels tables exhibits test lint format
+.PHONY: setup check-data intermediates panels tables exhibits test lint format paper clean-paper
 
 # Download and unpack the data release (36 GB) into data/.
 setup:
@@ -38,3 +38,11 @@ lint:
 format:
 	uv run ruff check --fix .
 	uv run ruff format .
+
+# Manuscript and online appendix as PDF (needs LaTeX with latexmk).
+paper:
+	cd research/letter && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+	cd research/letter && latexmk -pdf -interaction=nonstopmode -halt-on-error supplement.tex
+
+clean-paper:
+	cd research/letter && latexmk -c main.tex && latexmk -c supplement.tex

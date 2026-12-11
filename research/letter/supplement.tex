@@ -1,0 +1,392 @@
+%% Online appendix (supplementary material) of the letter, on the same template as the
+%% manuscript. The journal publishes supplementary material as it is received, so this
+%% file is handed in as a PDF.
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\input{packages}
+\input{title}
+\input{numbers}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHtable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{Online appendix: A model-free decomposition of trade value by horizon}
+\shortauthors{O. Padmaperuma and A. Guettler}
+
+\title[mode=title]{Online appendix to ``\lettertitle''}
+
+\author[1]{Oliver Padmaperuma}
+\cormark[1]
+\ead{oliver.padmaperuma@uni-ulm.de}
+
+\author[1]{Andre Guettler}
+\ead{andre.guettler@uni-ulm.de}
+
+\affiliation[1]{organization={Ulm University, Institute of Strategic Management and Finance},
+            addressline={Helmholtzstr. 22},
+            postcode={89081},
+            postcodesep={},
+            city={Ulm},
+            country={Germany}}
+
+\cortext[1]{Corresponding author}
+
+\begin{abstract}
+This appendix accompanies the paper. Section S1 describes the data and the construction
+of the sample. Section S2 reports the results for sports and cryptocurrency markets.
+Section S3 reports the robustness checks. Section S4 compares prices with outcomes.
+Section S5 compares the markout of an investor with the investor's value at resolution.
+Section S6 relates the paper to the doctoral thesis on which it is based.
+\end{abstract}
+
+\begin{keywords}
+Prediction markets \sep Polymarket \sep Markout
+\end{keywords}
+
+\maketitle
+
+\section{Data and sample}
+\label{sec:s_data}
+
+\emph{Source.} The data are the trade records of the two exchange contracts of
+Polymarket on the Polygon ledger from March 2023 to 25 January 2026, blocks
+$40{,}000{,}176$ to $82{,}120{,}997$, as released by \citet{becker2026}. The release
+holds about 404 million records. We take the direction of every fill from the ledger.
+
+\emph{Records of the exchange.} When an incoming order is matched, the exchange writes one
+record for every resting order it executes and one further record that sums them up and
+names the exchange contract as taker. A summing record carries about the average price
+of the fills it sums up. We leave the summing records out of all sums and keep their
+prices in the sequence of prices of the contract. We do the same with fills in which
+both sides are the same account.
+
+\emph{Markets and contracts.} A market is resolved when the final price of one outcome
+is above 0.99 and that of the other below 0.01. The winning side defines the outcome.
+Every market has two contracts, one for each outcome, and each contract has its own
+sequence of prices. We assign every market to a category from the tags of the venue
+and, where a market has no usable tag, from keywords and a text classifier. The venue
+groups markets on one question into an event. A market enters the sample if its volume
+is at least \$1{,}000 or is not recorded.
+
+\emph{End of a market.} The end is the scheduled end date of the market, read in
+coordinated universal time. For markets without an end date the last trade record of
+the market stands in. A fill enters the sample if it lies at least $43{,}200$ blocks
+before the end. For markets whose scheduled end lies after the end of the data, the
+rule counts from the last trade record in the data. The rule removes the last day
+before the scheduled end of every market and all trading after it, which continues in
+many markets until the outcome is settled. In Politics it removes
+$\PoliticsCutShareUsd$ percent of the dollars traded (Table~\ref{tab:samples}). The rule
+does not remove the trading before an outcome that becomes known ahead of the scheduled
+end. The last two columns of Table~\ref{tab:samples} show how much of each sample lies
+within one day before the last trade record of its market: $\PoliticsLastDayShareUsd$
+percent of the dollars in Politics, $\SportsLastDayShareUsd$ percent in Sports and
+$\CryptoLastDayShareUsd$ percent in Crypto. The first fill of every contract is dropped,
+as in the thesis (Section~\ref{sec:s_thesis}).
+
+\emph{Horizons.} The six horizons are $30$, $150$, $1{,}800$, $43{,}200$, $302{,}400$ and
+$1{,}296{,}000$ blocks. A block takes 2.0 to 2.3 seconds on average over a quarter of the
+sample period. The horizon of one day lasts at least 24 hours and rarely more than 28. The price at a horizon is the price of the last
+trade record of the same contract in the blocks after the block of the fill and within
+the horizon. The other fills of the same order share the block of the fill and never
+count. If no trade record follows within the horizon, the fill price stands. If the
+horizon reaches beyond the later of the scheduled end and the last trade record of the
+market, the price is the outcome. For a market whose scheduled end lies after the end
+of the data, the outcome replaces the price only beyond that scheduled end, and at the
+latest beyond 2 February 2026, the day before the file that records the outcomes was
+downloaded. The price at a horizon is a trade price, at the bid or at the ask, and not
+a midpoint. The data of this paper hold trades only. The record of quotes that
+\citet{akey2026quotes} use starts on 21 February 2026, after the end of our sample.
+
+\emph{Record.} For every investor and every resolved market of the venue, in all
+categories, we sum the profit at resolution over the fills the investor took and the
+fills the investor supplied. The supplier of a fill holds the opposite position of the
+taker at the same price. A market enters the record one day after the later of its
+scheduled end and its last trade record. The record of a taker at a fill is the sum
+over all markets that have entered by then. A market whose scheduled end lies after the
+end of the data never enters a record. Across all investors the profits of takers and
+suppliers add up to zero. The past volume of a taker at a fill is the dollar volume of
+the same fills, taken and supplied, in the markets that have entered the record.
+
+Table~\ref{tab:samples} reports the size of the three samples. All tables and the figure
+follow the text.
+
+\section{Sports and Crypto}
+\label{sec:s_second}
+
+Table~\ref{tab:s_term} repeats Table~1 of the paper for the two other samples, and
+Tables~\ref{tab:s_sports} and~\ref{tab:s_crypto} report the record groups of Table~2 for
+them. Both samples
+keep the fills made at least one day before the scheduled end of a market, as in
+Politics. The rule removes $\SportsCutShareUsd$ percent of the dollars traded in Sports
+and $\CryptoCutShareUsd$ percent in Crypto, where $\CryptoCutShareMarkets$ percent of
+the markets have no fill earlier than one day before their end
+(Table~\ref{tab:samples}).
+
+\emph{When the value arrives.} Value arrives sooner in both samples than in Politics.
+Within one day the price delivers $\SportsDeliveredOned$ percent of the gross value in
+Sports and $\CryptoDeliveredOned$ percent in Crypto. What remains in the sample differs.
+In Sports many markets stop trading well before their scheduled end. In the Sports
+sample $\SportsLastDayShareUsd$ percent of the dollars are traded within one day before
+the last trade record of the market, and these fills carry
+$\SportsLastDayDeliveredOnedPoints$ of the $\SportsDeliveredOned$ percentage points of
+gross value that the price delivers within one day. The Sports sample therefore holds
+much trading shortly before the outcome is decided, although every fill lies at least
+one day before the scheduled end.
+
+\emph{The gap between the top group and the first group.} Table~\ref{tab:s_gaps}
+reports the gap for both samples. After one minute it is
+$\SportsSpreadMainEventMarkoutOnem$ cents
+$[\SportsSpreadMainEventMarkoutOnemLo, \SportsSpreadMainEventMarkoutOnemHi]$ in Sports
+and $\CryptoSpreadMainEventMarkoutOnem$ cents
+$[\CryptoSpreadMainEventMarkoutOnemLo, \CryptoSpreadMainEventMarkoutOnemHi]$ in Crypto,
+more than in Politics. With quotes of a later period, \citet{akey2026quotes} find the
+largest price impact of incoming orders within one hour in cryptocurrency, sports and
+weather markets. In Crypto the gap in the markout holds up to one day, also on fills
+without a follow-up and without the ten largest accounts. The gap in value,
+$\CryptoSpreadMainEventValue$ cents
+$[\CryptoSpreadMainEventValueLo, \CryptoSpreadMainEventValueHi]$, does not hold without
+these accounts. In Sports the gap in the markout is distinguishable from zero only in
+the first hour, the gap in value is close to zero, and the remainder of the top group
+after one day is $\SportsMainEventGainBigRemainderOned$ cents
+$[\SportsMainEventGainBigRemainderOnedLo, \SportsMainEventGainBigRemainderOnedHi]$. The
+price moves in favor of the top group, and the outcome does not confirm the move.
+
+\emph{Past volume and past profit.} Tables~\ref{tab:s_volgaps_other}
+and~\ref{tab:s_volume} separate the two parts of the record for the two samples. In
+Crypto both parts predict the markout, as in Politics. With the sign of the record held
+fixed, heavy traders are ahead of lighter traders by
+$\CryptoSpreadSamesignEventMarkoutOnem$ cents
+$[\CryptoSpreadSamesignEventMarkoutOnemLo, \CryptoSpreadSamesignEventMarkoutOnemHi]$
+after one minute and by $\CryptoSpreadSamesignEventMarkoutOned$ cents
+$[\CryptoSpreadSamesignEventMarkoutOnedLo, \CryptoSpreadSamesignEventMarkoutOnedHi]$
+after one day. With past volume held fixed, takers with past gains are ahead of takers
+with past losses by $\CryptoSpreadSamevolEventMarkoutOnem$ cents
+$[\CryptoSpreadSamevolEventMarkoutOnemLo, \CryptoSpreadSamevolEventMarkoutOnemHi]$
+after one minute and by $\CryptoSpreadSamevolEventMarkoutOned$ cents
+$[\CryptoSpreadSamevolEventMarkoutOnedLo, \CryptoSpreadSamevolEventMarkoutOnedHi]$
+after one day. In Sports both parts predict the markout in the first hour only. With
+the sign of the record held fixed, heavy traders are ahead of lighter traders by
+$\SportsSpreadSamesignEventMarkoutOnem$ cents
+$[\SportsSpreadSamesignEventMarkoutOnemLo, \SportsSpreadSamesignEventMarkoutOnemHi]$
+after one minute and by $\SportsSpreadSamesignEventMarkoutOned$ cents
+$[\SportsSpreadSamesignEventMarkoutOnedLo, \SportsSpreadSamesignEventMarkoutOnedHi]$
+after one day. With past volume held fixed, the gap between gains and losses is
+$\SportsSpreadSamevolEventMarkoutOnem$ cents
+$[\SportsSpreadSamevolEventMarkoutOnemLo, \SportsSpreadSamevolEventMarkoutOnemHi]$
+after one minute and $\SportsSpreadSamevolEventMarkoutOned$ cents
+$[\SportsSpreadSamevolEventMarkoutOnedLo, \SportsSpreadSamevolEventMarkoutOnedHi]$
+after one day.
+
+\section{Robustness}
+\label{sec:s_robust}
+
+Table~\ref{tab:s_gaps} collects the gap between takers with gains of \$100{,}000 or
+more and takers with fewer than five resolved markets for the three samples and their
+variants. Tables~\ref{tab:s_volgaps} and~\ref{tab:s_volgaps_other} report the
+comparisons that hold the past volume of the taker or the sign of the record fixed,
+Table~\ref{tab:s_volume} the markout by past volume and Table~\ref{tab:s_size} the
+markout by order size. Table~\ref{tab:s_drift} reports the
+change of the gap in the markout from one horizon to the next.
+Tables~\ref{tab:s_nofollow} to~\ref{tab:s_day} report all seven groups for four of the
+variants in Politics, and Figure~\ref{fig:s_groups} shows their markouts at all
+horizons.
+
+\emph{Follow-ups.} A follow-up is a later fill that the same taker takes in the same
+market in a later block. Fills of one order share a block and do not count.
+Table~\ref{tab:s_nofollow} keeps the fills without a follow-up within one day. These
+are $\PoliticsNofollowFillsShare$ percent of all fills. For them the price path of the
+first day holds no later fill that the same taker takes. Whether a taker trades again is
+decided after the fill, so the subsample is selected. We use it for one purpose, to
+check whether the taker's own later fills produce the markout. The row ``No follow-up
+within the horizon'' of Table~\ref{tab:s_gaps} applies the same idea horizon by
+horizon. For the markout after one minute it keeps the fills without a follow-up within
+one minute, which are $\PoliticsOwnfreeKeptTopOnem$ percent of the fills of the top
+group and $\PoliticsOwnfreeKeptNewOnem$ percent of the fills of the first group. For
+the markout after one day it keeps $\PoliticsOwnfreeKeptTopOned$ and
+$\PoliticsOwnfreeKeptNewOned$ percent.
+
+\emph{Markets and days.} The two groups can differ in where and when they trade. The
+row ``Within market and day'' compares them inside the same market on the same day of
+$43{,}200$ blocks and averages over all markets and days in which both groups take
+fills, with the weights of a regression that has a fixed effect for every market and
+day. These markets and days hold $\PoliticsWithinCoveredTop$ percent of the contracts of
+the top group and $\PoliticsWithinCoveredNew$ percent of those of the first group in
+Politics.
+
+\emph{Order size.} An order is the set of fills of one taker in one contract, block and
+direction, and its size is their dollar sum. A purchase can use up the contracts offered
+at the best price, so that the next buyer pays more whatever the purchase reveals.
+\citet{jiaSun2026} describe this channel for followers of profitable wallets on this
+venue. In their trading experiment of October 2026, followers paid on average 0.6 to
+1.0 cents per contract more than the wallets they followed. The comparison by order size
+addresses this channel. Table~\ref{tab:s_size} sorts the fills of
+the top group and of the first group by the size of their order. In Politics the
+markout of the first group after one day falls from $\PoliticsSizeZeroFirstMarkoutOned$
+cents for orders below \$10 to $\PoliticsSizeFourFirstMarkoutOned$ cents for orders of
+\$10{,}000 or more. The markout of the top group rises with the size of the order. A
+large order alone therefore does not bring a favorable price move. The row ``Within
+event and order size'' of Table~\ref{tab:s_gaps} compares the two groups inside the
+same event and band of order size.
+
+\emph{Past volume.} The record sorts on dollars of profit, and a profit of \$100{,}000
+requires a large volume. In Politics $\PoliticsVolumeTopHeavy$ percent of the contracts
+of the top group come from takers with a past volume of \$1 million or more, against
+$\PoliticsVolumeLossBigHeavy$ percent for the takers with losses of \$10{,}000 or more.
+Table~\ref{tab:s_volume} sorts the fills of takers with a record by past volume and by
+the sign of the record. Table~\ref{tab:s_volgaps} separates the two parts of the record
+with two comparisons among takers with past gains or past losses of \$1{,}000 or more.
+The first holds past volume fixed. It compares takers with past gains and takers with
+past losses within the same event and the same band of past volume. The second holds
+the sign of the record fixed. It compares heavy traders, takers with a past volume of
+\$1 million or more, and lighter traders within the same event and the same sign of the
+record. Both use the weights of a regression that has a fixed effect for every cell,
+and cells that hold one of the two groups only drop out. In Politics the cells of the
+first comparison cover $\PoliticsSamevolEventCoveredHi$ percent of the contracts of the
+takers with gains and $\PoliticsSamevolEventCoveredLo$ percent of those of the takers
+with losses. The cells of the second cover $\PoliticsSamesignEventCoveredHi$ percent of
+the contracts of the heavy traders and $\PoliticsSamesignEventCoveredLo$ percent of
+those of the lighter traders. The table also sets the top group against all other
+takers with a record in the same event and band of past volume, and heavy traders with
+past losses against the first group in the same event. In Politics heavy traders with
+past losses trade $\PoliticsVolumeHeavyLossOfSample$ percent of the contracts of the
+sample.
+
+\emph{Largest accounts.} The top group holds $\PoliticsTakersGainBig$ takers in
+Politics. Its ten largest accounts by dollar volume carry $\PoliticsTopAccountsShare$
+percent of its dollars. The row ``Without the ten largest accounts'' leaves out all
+fills of these ten accounts. The gap in the markout remains. The gap in value does not.
+
+\emph{Election, prices and clusters.} Table~\ref{tab:s_exq4} leaves out the markets
+that end between October 2024 and January 2025, the months of the U.S. election. These
+markets hold $\PoliticsElectionShareValue$ percent of the gross value of the sample. In
+them the price delivers $\PoliticsElectionDeliveredOnedWithin$ percent of the gross
+value within one day, against $\PoliticsExqDeliveredOned$ percent in all other markets.
+Table~\ref{tab:s_interior} keeps fills at prices between 10 and 90 cents, away from the
+near-certain contracts from which \citet{gebeleMatthes2026} recover a discount for
+capital that is locked until resolution. Table~\ref{tab:s_day} resamples the days on
+which markets end, so that all markets that end on the same day of $43{,}200$ blocks
+form one cluster.
+
+\section{Prices and outcomes}
+\label{sec:s_pattern}
+
+The remainder compares the outcome with the price at the horizon. Table~\ref{tab:s_pattern}
+compares the two directly, for all fills and by the level of the price one day after the
+fill. Contracts below 25 cents resolve to one less often than the price says, and
+contracts above 75 cents more often. Between 25 and 75 cents the difference is not
+distinguishable from zero, and in the full sample its size rests on the outcome of the
+U.S. election of 2024. A group that buys more contracts at low prices therefore has a
+negative remainder whatever its trades reveal. We do not adjust the remainder for this
+pattern, because the size of an adjustment depends on how the rates in the middle of the
+price range are estimated. The paper compares the remainder between groups instead, and
+the comparison removes the pattern only as far as the groups trade at similar prices.
+
+\section{Markout and value across investors}
+\label{sec:s_agreement}
+
+Table~\ref{tab:agreement} asks how well the markout of an investor agrees with the
+investor's value at resolution. The rank correlation between the two rises with the
+horizon in all three samples. At one week and one month part of the agreement follows
+from the definition, because the markout of a fill equals its value once the market has
+ended.
+
+\section{Relation to the doctoral thesis}
+\label{sec:s_thesis}
+
+The paper is based on Chapter~3 of \citet{padmaperuma2026}. This section says what is
+the same and what has changed, for readers who know the chapter.
+
+\emph{Names.} The value at resolution, the markout and the remainder are the corrective
+impact, the realized corrective impact and the convergence residual of the chapter. The
+chapter reads the convergence residual as anticipation. The paper does not, for the
+reason given under \emph{Groups} below.
+
+\emph{Starting price.} The chapter measures the three objects from the price of the
+trade record before the fill. The paper measures them from the fill price, because the
+earlier price counts the price step of the taker's own order as part of the markout.
+The column ``Absolute markouts'' of Table~1 of the paper is the gross realized share of
+the chapter. It is 13.5 percent after one day in the chapter and $\PoliticsGrossOned$
+percent here.
+
+\emph{Groups.} The chapter groups investors by their accuracy over the sample.
+Table~\ref{tab:s_accuracy} keeps these groups: its first three rows are the informed
+traders, the market makers and the noise traders of the chapter. The group with high
+accuracy earns $\PoliticsOutcomeInformedValue$ cents per contract at resolution. Its
+markout after one day is $\PoliticsOutcomeInformedMarkoutOned$ cents, or
+$\PoliticsOutcomeInformedShareOned$ percent of its value, against 6.5 percent in the
+chapter. Read alone, this says that accurate investors are paid late. The sort produces
+this reading. An investor who took the side of the outcome in every one of these fills,
+by assumption and without any information, would see
+$\PoliticsOutcomeInformedDeliveredOnedRound$ percent of the value after one day. A
+group picked for being right at resolution shows the split of the outcome itself, and
+its remainder, $\PoliticsOutcomeInformedRemainderOned$ cents per contract after one
+day, does not measure foresight. The paper therefore forms its groups on the record
+before the fill and adds the comparisons by past volume. The markout of the second
+group of the chapter after one minute is $\PoliticsOutcomeMarketMakerMarkoutOnem$ cents
+per contract, where the chapter reports a positive markout at that horizon. The
+difference is the price step of the group's own orders.
+
+\emph{Sample.} The rules of the sample are those of the chapter, with two corrections.
+End dates are read in coordinated universal time, and markets without an end date end
+with their last trade record. The sample holds $\nPoliticsMarkets$ markets and
+$\nPoliticsFills$ fills, against 16,242 markets and 34,134,106 fills in the chapter.
+The paper adds the horizons of one week and one month.
+
+\emph{Prices and outcomes.} The chapter sorts fills by the price before the fill and
+reports the largest gaps between price and outcome in the middle of the price range,
+without intervals. With intervals from resampling events those gaps are not
+distinguishable from zero, and the gaps at the two ends of the price range are
+(Table~\ref{tab:s_pattern}).
+
+\bibliographystyle{cas-model2-names}
+\bibliography{references}
+
+\clearpage
+\input{tab_s_samples}
+\input{tab_s_term}
+\input{tab_s_record_sports}
+\input{tab_s_record_crypto}
+\input{tab_s_gaps}
+\input{tab_s_volgaps}
+\input{tab_s_volgaps_other}
+\input{tab_s_volume}
+\input{tab_s_size}
+\input{tab_s_drift}
+\input{tab_s_nofollow}
+\input{tab_s_exq4}
+\input{tab_s_interior}
+\input{tab_s_day}
+\input{tab_s_pattern}
+\input{tab_s_agreement}
+\input{tab_s_accuracy}
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=140mm]{Figure_S1.pdf}
+\caption{Markout by time after the fill and record of the taker, Politics. The lines
+show the markout in cents per contract for the seven groups of Table~2 of the paper. For a fill of $s$ contracts at price $p$, with $s$ positive when the taker
+buys, the markout is $s\,(p(h)-p)$, where $p(h)$ is the price of the last trade of the
+contract within the time $h$ on the horizontal axis. The last point is the value at
+resolution, $s\,(y-p)$, with $y$ the payoff of one or zero. Cents per contract are 100
+times the sum over the fills of a group divided by the number of contracts traded. The
+record of a taker is the profit at resolution in all resolved markets that ended at
+least one day before the fill. Shaded areas are 95 percent intervals for the takers
+with fewer than five resolved markets and for the takers with gains of 100,000 dollars
+or more, from resampling events with replacement. Variable definitions: see Table~A.1
+of the paper.}
+\label{fig:s_groups}
+\end{figure}
+
+%% The template notes the number of the last page when it reaches the end of the document,
+%% before the tables above are set. Setting them first gives the right total in the footer.
+\clearpage
+\addtocounter{page}{-1}
+\end{document}

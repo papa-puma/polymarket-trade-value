@@ -1,0 +1,90 @@
+\section{Data and method}
+\label{sec:method}
+
+\subsection{Setting and sample}
+
+Polymarket is a prediction market on a public ledger. A trade in this paper is a fill,
+one execution of a resting order against an incoming order. Every fill names the
+account that sent the incoming order, the taker, and the account whose resting order was
+executed. We call an account an investor. We use
+the complete record of fills from March 2023 to January 2026 in the release of
+\citet{becker2026}.
+
+The sample holds the resolved markets on politics and elections. We keep fills
+between two different investors, in markets with a volume of at least \$1{,}000, that
+occur at least one day before the scheduled end of the market. The last rule leaves
+out the final day before the scheduled end and all trading after it,
+together
+$\PoliticsCutShareUsd$ percent of the dollars traded. Trading before an outcome that
+becomes known earlier stays in the sample. The sample holds
+$\nPoliticsFillsM$ million fills in $\nPoliticsMarkets$ markets, which the venue groups
+into $\nPoliticsEvents$ events (online appendix, Section~S1). Section~S2 applies the
+same rules to sports and to cryptocurrency markets.
+
+\subsection{The split}
+
+Consider a fill of signed size $s$ at price $p$, where $s$ is positive when the taker
+buys. The contract resolves to $y$, one or zero. A position held to resolution earns
+$V = s\,(y - p)$, which we call the value at resolution. Let $p(h)$ be the price of the
+contract a time $h$ after the fill. Then
+\begin{equation}
+  \underbrace{s\,(y - p)}_{\text{value } V}
+  \;=\;
+  \underbrace{s\,(p(h) - p)}_{\text{markout } M(h)}
+  \;+\;
+  \underbrace{s\,(y - p(h))}_{\text{remainder } R(h)}
+  \label{eq:split}
+\end{equation}
+holds for every fill and every horizon. We measure $p(h)$ as the
+price of the last trade within $h$. If no trade follows within $h$, the fill price
+stands. If $h$ reaches beyond the end of the market, $p(h)$ is the outcome, and the
+markout is the whole value. We use six horizons from one minute to one month, counted
+in blocks of the ledger. Table~\ref{tab:vardef} in the appendix defines all variables.
+
+For a set of fills, the gross value is the sum of $|V|$. The share that the price has
+delivered within $h$ is the sum of $M(h)\,\mathrm{sign}(V)$ over the gross value. The
+direction of a fill cancels in this share.
+It is the part of the distance between fill price and outcome that the price covers
+within $h$.
+
+With the sign reversed, the markout is the realized spread of equity microstructure
+\citep{huangStoll1996}, carried to the end of the market. \citet{akey2026quotes} measure
+it on this venue against quotes for five weeks of 2026, whereas our prices are trade
+prices. The split is an arithmetic identity
+\citep{hendershottJonesMenkveld2011}. It says when the price delivers the value of a
+position. It is silent on who or what moved the price, which includes later orders of
+the same taker and of others who can read the same record.
+
+\subsection{Groups and inference}
+
+We sort fills by the record of the taker before the fill. The record is the taker's
+profit at resolution on all fills taken and supplied, in all markets of the venue that
+ended at least one day before the fill. Takers
+with fewer than five such markets form one group, the takers without a record. The
+others fall into six bands of profit, and takers with gains of \$100{,}000 or more form
+the top group. Groups formed on realized accuracy over the
+sample, as in the thesis chapter behind this paper, show the selection in their
+remainder (online appendix, Section~S6).
+
+A profit of \$100{,}000 requires a large volume, so the top group also holds the takers
+who have traded most. We therefore separate past profit from past volume, the dollar
+volume of the taker's fills in the markets that enter the record. We compare takers
+with a past volume of \$1 million or more and takers with less within the same event
+and sign of the record. We compare takers with past gains and with past losses of at
+least \$1{,}000 within the same event and band of past volume, in bands of half a power
+of ten.
+
+If the price at $h$ holds what the record of the taker says about the outcome, the
+remainder does not differ between groups formed before the fill. This is a test of
+prices against outcomes, as in \citet{elaadReadeSingleton2020} for betting odds,
+conditioned on who traded. We compare groups, because the level of the remainder also
+reflects that prices are too high for unlikely outcomes
+\citep{restocchi2019, cardozoRivero2026}. A second test uses prices alone. If the price
+at $h$ holds what the record says, the markout does not grow faster for one group than
+for the other after $h$.
+
+The outcomes of the markets of one event are decided together, so all intervals come
+from resampling events with replacement. Sums over a group are in cents per contract,
+100 times the sum divided by the number of contracts traded. The analysis code,
+including the code that draws the figures, was written with the assistance of Claude
+Code by Anthropic (models Claude Fable 5.2 and Claude Opus 5.5).

@@ -1,0 +1,42 @@
+%% Appendix A. Guide for authors: appendices are named A, B and so on, and their tables
+%% are numbered Table A.1, Table A.2 and so on.
+\section{Variable definitions}
+\label{app:vardef}
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{\Alph{section}.\arabic{table}}
+\renewcommand{\theHtable}{\Alph{section}.\arabic{table}}
+
+\begin{table}[width=\textwidth,pos=!ht]
+\caption{Variable definitions.}
+\label{tab:vardef}
+\begin{tabular*}{\tblwidth}{@{}p{0.23\textwidth}@{\extracolsep{\fill}}p{0.74\textwidth}@{}}
+\toprule
+Variable & Definition \\
+\midrule
+Fill, trade & One execution of a resting order against an incoming order. The account that sends the incoming order is the taker. Fills of an account with itself and the records with which the exchange sums up an incoming order are left out of all sums. \\
+Investor & An account on the ledger. One person can hold several accounts. \\
+Contract & A claim that pays one dollar if the outcome occurs and nothing otherwise. Every market has one contract for each of its two outcomes. \\
+Signed size, $s$ & Number of contracts in a fill, positive when the taker buys and negative when the taker sells. \\
+Fill price, $p$ & Price of the fill in dollars per contract. \\
+Outcome, $y$ & Payoff of the contract at resolution, one or zero. \\
+Horizon, $h$ & Time after the fill, counted in blocks of the ledger: 30, 150, 1,800, 43,200, 302,400 and 1,296,000 blocks for one minute, five minutes, one hour, one day, one week and one month. A block takes 2.0 to 2.3 seconds on average over a quarter of the sample period. One day of blocks lasts at least 24 hours and rarely more than 28. \\
+Price at the horizon, $p(h)$ & Price of the last trade record of the contract within $h$ after the fill, in a later block than the fill. Trade records are the fills and the records with which the exchange sums up an incoming order, at about the average price of its fills. Without a later trade record within $h$, the fill price stands. If $h$ reaches beyond the later of the scheduled end of the market and its last trade record, $p(h)$ is the outcome. \\
+Value at resolution, $V$ & $s\,(y - p)$, the profit of the position if it is held to resolution. \\
+Markout, $M(h)$ & $s\,(p(h) - p)$, the part of the value that the price has delivered $h$ after the fill. \\
+Remainder, $R(h)$ & $s\,(y - p(h))$, the part of the value that arrives after $h$. $V = M(h) + R(h)$ for every fill. \\
+Gross value & Sum of $|V|$ over a set of fills. \\
+Value delivered & Sum of $M(h)\,\mathrm{sign}(V)$ over the gross value, in percent. Markouts that point away from the value of their fill at resolution count negatively. The share does not depend on the direction of the fills. \\
+Absolute markouts & Sum of $|M(h)|$ over the gross value, in percent. \\
+Cents per contract & For a group of fills, $100$ times the sum of the variable divided by the sum of $|s|$. \\
+Record & Profit of the taker at resolution, on fills taken and supplied, summed over all resolved markets of the venue that ended at least one day before the fill. A market counts as ended at the later of its scheduled end and its last trade record. \\
+Past volume & Dollar volume of the fills that enter the record of the taker, taken and supplied. Comparisons at the same past volume are made within the same event and the same band of past volume. The bands are half powers of ten, with one band below 1,000 dollars. \\
+Groups of takers & Takers without a record, the first group: fewer than five resolved markets in the record. Top group: a record of 100,000 dollars or more. Past gains and past losses: a record of 1,000 dollars or more and of minus 1,000 dollars or less. Heavy traders: takers with past gains or past losses and a past volume of 1 million dollars or more. Lighter traders: such takers with a smaller past volume. \\
+Order & The fills of one taker in one contract, block and direction. Its size is their dollar sum. \\
+Follow-up & A later fill that the same taker takes in the same market in a later block. Fills of one order share a block and are not follow-ups of each other. \\
+Event & The venue's grouping of markets on one question. Intervals resample events with replacement. \\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\parbox{\tblwidth}{\footnotesize\emph{Notes:} The table defines every variable used in the text, the tables and the figures.}
+\end{table}
