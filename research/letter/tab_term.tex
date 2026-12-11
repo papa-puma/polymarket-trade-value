@@ -1,0 +1,21 @@
+\begin{table}[width=\textwidth,pos=p]
+\caption{The value of a fill by time after the fill, Politics.}
+\label{tab:term}
+\begin{tabular*}{\tblwidth}{@{}LRRRRR@{\extracolsep{0pt}\hspace{0.5em}}lR@{\extracolsep{0pt}\hspace{0.5em}}l@{}}
+\toprule
+Horizon & Later price & \multicolumn{2}{c}{Value delivered (\%)} & Absolute markouts & \multicolumn{2}{c}{Markout} & \multicolumn{2}{c}{Remainder} \\
+\cmidrule{3-4}
+ & (\%) & All & Market ended & (\%) & \multicolumn{2}{c}{(cents per contract)} & \multicolumn{2}{c}{(cents per contract)} \\
+\midrule
+1 minute & 53.8 & 0.1 & 0.0 & 1.2 & $-$0.03 & [$-$0.04, $-$0.02] & $-$0.22 & [$-$0.39, $-$0.01] \\
+5 minutes & 72.5 & 0.2 & 0.0 & 2.1 & $-$0.03 & [$-$0.04, $-$0.02] & $-$0.22 & [$-$0.39, $-$0.00] \\
+1 hour & 92.0 & 0.9 & 0.0 & 4.5 & $-$0.06 & [$-$0.09, $-$0.04] & $-$0.19 & [$-$0.35, 0.02] \\
+1 day & 99.5 & 6.0 & 0.0 & 13.3 & $-$0.07 & [$-$0.13, $-$0.03] & $-$0.18 & [$-$0.32, 0.01] \\
+1 week & 100.0 & 33.1 & 14.7 & 40.4 & $-$0.19 & [$-$0.37, $-$0.01] & $-$0.06 & [$-$0.15, 0.05] \\
+1 month & 100.0 & 76.3 & 60.1 & 79.6 & $-$0.22 & [$-$0.39, $-$0.01] & $-$0.03 & [$-$0.08, 0.01] \\
+Resolution & & 100.0 & 100.0 & 100.0 & $-$0.25 & [$-$0.43, $-$0.05] & & \\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\parbox{\tblwidth}{\footnotesize\emph{Notes:} The table follows all fills of the sample (34.1 million fills, 16,414 markets, 4,758 events). A fill is one execution of a resting order against an incoming order. The taker is the investor who sends the incoming order. For a fill of $s$ contracts at price $p$, with $s$ positive when the taker buys, and a payoff $y$ of one or zero, the value at resolution is $s\,(y-p)$, the markout is $s\,(p(h)-p)$ and the remainder is $s\,(y-p(h))$. Here $p(h)$ is the price of the last trade of the contract within the horizon. If no trade follows within the horizon, the fill price stands. If the horizon reaches beyond the end of the market, $p(h)$ is the payoff. Later price is the share of fills for which a price after the fill exists within the horizon, a later fill of the contract or the payoff. Value delivered is the sum of the markouts, each counted with the sign of the value of its fill, as a share of the sum of absolute values. It does not depend on the direction of the fills and equals the share that an investor would see who took the side of the payoff in every fill. The column Market ended is the part of it that comes from fills whose market has ended within the horizon, so that the price is the payoff. Absolute markouts is the sum of absolute markouts as a share of the sum of absolute values. Markout and remainder are in cents per contract, 100 times the sum over the fills divided by the number of contracts traded. The row Resolution reports the value at resolution. Brackets hold 95 percent intervals from resampling events with replacement. An event is the venue's group of markets on one question. Variable definitions: see Table~\ref{tab:vardef}.}
+\end{table}

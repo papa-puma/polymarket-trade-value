@@ -1,0 +1,43 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Data: the release and everything built from it stay local.
+# Kept in the repository: the labels, the classifier, the market tags and the sample counts.
+data/*
+!data/labels/
+!data/models/
+!data/intermediate/
+data/intermediate/*
+!data/intermediate/market_tags.parquet
+!data/intermediate/letter/
+data/intermediate/letter/*
+!data/intermediate/letter/sample_counts_*.json
+
+# Results: the sums per event are large and are rebuilt by `make tables`.
+output/letter/cells_*.parquet
+
+# Written by `make exhibits` for the text of the paper
+research/letter/numbers.tex
+research/letter/highlights.tex
+research/letter/highlights.txt
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.spl
+*.abs
+*.synctex.gz
+
+# Editors and operating system
+.DS_Store
+.idea/
+.vscode/

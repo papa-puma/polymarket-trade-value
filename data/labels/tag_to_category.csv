@@ -1,0 +1,179 @@
+tag_slug,tag_label,category
+sports,Sports,Sports
+games,Games,Sports
+esports,Esports,Sports
+soccer,Soccer,Sports
+basketball,Basketball,Sports
+tennis,Tennis,Sports
+nba,NBA,Sports
+dota-2,Dota 2,Sports
+counter-strike-2,counter strike 2,Sports
+league-of-legends,league of legends,Sports
+ncaa,NCAA,Sports
+ncaa-basketball,NCAA Basketball,Sports
+nfl,NFL,Sports
+mlb,MLB,Sports
+baseball,baseball,Sports
+golf,Golf,Sports
+nhl,NHL,Sports
+valorant,Valorant,Sports
+cricket,Cricket,Sports
+EPL,EPL,Sports
+hockey,Hockey,Sports
+pga-tour,PGA TOUR,Sports
+premier-league,Premier League,Sports
+mls,MLS,Sports
+la-liga,La Liga,Sports
+cfb,CFB,Sports
+ligue-1,Ligue 1,Sports
+cwbb,CWBB,Sports
+bundesliga,bundesliga,Sports
+pga,PGA,Sports
+honor-of-kings,Honor of Kings,Sports
+formula1,Formula 1,Sports
+japan-j2-league,Japan J2 League,Sports
+football,football,Sports
+f1,f1,Sports
+international-cricket,International Cricket,Sports
+ufc,UFC,Sports
+efl-championship,EFL Championship,Sports
+fifa-friendly,Fifa Friendly,Sports
+brazil-serie-a,Brazil Serie A,Sports
+la-liga-2,La Liga 2,Sports
+olympics,2026 Winter Games,Sports
+winter-games,Olympics,Sports
+serie-b,Serie B,Sports
+primeira-liga,Primeira Liga,Sports
+japan-j-league,Japan J League,Sports
+uel,UEL,Sports
+tur,Süper Lig,Sports
+march-madness,March Madness,Sports
+mex,Liga MX,Sports
+chinese-super-league,Chinese Super League,Sports
+pickleball,Pickleball,Sports
+ppa,PPA,Sports
+nfl-draft,NFL Draft,Sports
+cbb,CBB,Sports
+bundesliga-2,Bundesliga 2,Sports
+lib,Copa Libertadores,Sports
+mobile-legends-bang-bang,Mobile Legends: Bang Bang,Sports
+sud,Copa Sudamericana,Sports
+ligue-2,Ligue 2,Sports
+norway-eliteserien,Norway Eliteserien,Sports
+2026-nfl-draft,2026 Pro Football Draft,Sports
+call-of-duty,Call of Duty,Sports
+rainbow-six-siege,Rainbow Six Siege,Sports
+ukraine-premier-liha,Ukraine Premier Liha,Sports
+scottish-premiership,Scottish Premiership,Sports
+ere,Eredivisie,Sports
+ucl,UCL,Sports
+k-league,K-league,Sports
+starcraft-2,Starcraft 2,Sports
+soccer-nwsl,NWSL,Sports
+rus,Russian Premier League,Sports
+champions-league,Champions League,Sports
+australian-a-league,Australian A-League,Sports
+ncaa-cbb,NCAA CBB,Sports
+fifa-world-cup,FIFA World Cup,Sports
+fa-cup,FA Cup,Sports
+soccer-el1,League One,Sports
+national-league,National League,Sports
+rocket-league,Rocket League,Sports
+denmark-superliga,Denmark Superliga,Sports
+soccer-el2,League Two,Sports
+college-basketball,College Basketball,Sports
+europa-conference-league,Europa Conference League,Sports
+rugby,Rugby,Sports
+cs2,CS2,Sports
+college-football,college football,Sports
+todays-sports,Today's Sports,Sports
+grand-prix,Grand Prix,Sports
+saudi-professional-league,Saudi Professional League,Sports
+arg,Argentina Primera División,Sports
+chess,Chess,Sports
+crypto,Crypto,Crypto & Web3
+crypto-prices,Crypto Prices,Crypto & Web3
+bitcoin,Bitcoin,Crypto & Web3
+ethereum,Ethereum,Crypto & Web3
+solana,Solana,Crypto & Web3
+xrp,XRP,Crypto & Web3
+ripple,Ripple,Crypto & Web3
+bnb,BNB,Crypto & Web3
+dogecoin,Dogecoin,Crypto & Web3
+pyth-finance,Pyth Finance,Crypto & Web3
+hype,hype,Crypto & Web3
+fdv,FDV,Crypto & Web3
+politics,Politics,Politics & Elections
+elections,Elections,Politics & Elections
+global-elections,Global Elections,Politics & Elections
+primaries,Primaries,Politics & Elections
+midterms,Midterms,Politics & Elections
+primary-elections,primary elections,Politics & Elections
+world-elections,World Elections,Politics & Elections
+nov-4-elections,Nov 4 Elections,Politics & Elections
+us-presidential-election,US Election,Politics & Elections
+trump-presidency,Trump Presidency,Politics & Elections
+trump,Trump,Politics & Elections
+house-elections,House Elections,Politics & Elections
+democratic-primary,Democratic Primary,Politics & Elections
+main-election,Main Election,Politics & Elections
+house-primary,House Primary,Politics & Elections
+us-election,USA Election,Politics & Elections
+republican-primary,Republican Primary,Politics & Elections
+governor-primary,Governor Primary,Politics & Elections
+senate-primary,Senate Primary,Politics & Elections
+geopolitics,Geopolitics,Geopolitics
+middle-east,Middle East,Geopolitics
+iran,Iran,Geopolitics
+israel,Israel,Geopolitics
+ukraine,Ukraine,Geopolitics
+finance,Finance,Finance & Economics
+equities,Equities,Finance & Economics
+stocks,Stocks,Finance & Economics
+economy,Economy,Finance & Economics
+finance-updown,Finance Updown,Finance & Economics
+stock-prices,Stock Prices,Finance & Economics
+big-tech,Big Tech,Finance & Economics
+business,Business,Finance & Economics
+indicies,Indicies,Finance & Economics
+commodities,Commodities,Finance & Economics
+pre-market,Pre-Market,Finance & Economics
+macro-indicators,Macro Indicators,Finance & Economics
+amzn,AMZN,Finance & Economics
+nvda,NVDA,Finance & Economics
+googl,GOOGL,Finance & Economics
+tsla,TSLA,Finance & Economics
+aapl,AAPL,Finance & Economics
+msft,MSFT,Finance & Economics
+meta,Meta,Finance & Economics
+nflx,NFLX,Finance & Economics
+pltr,PLTR,Finance & Economics
+weather,Weather,Science & Technology
+daily-temperature,Daily Temperature,Science & Technology
+highest-temperature,Highest temperature,Science & Technology
+lowest-temperature,Lowest temperature,Science & Technology
+temperature,temperature,Science & Technology
+ai,AI,Science & Technology
+tech,Tech,Science & Technology
+app-store,App Store,Science & Technology
+apple,Apple,Science & Technology
+elon-musk,Elon Musk,Science & Technology
+openai,OpenAI,Science & Technology
+science,Science,Science & Technology
+pop-culture,Culture,Entertainment & Culture
+awards,Awards,Entertainment & Culture
+movies,Movies,Entertainment & Culture
+music,Music,Entertainment & Culture
+netflix,netflix,Entertainment & Culture
+grammys,Grammys,Entertainment & Culture
+celebrities,Celebrities,Entertainment & Culture
+top-netflix,Top Netflix,Entertainment & Culture
+youtube,YouTube,Entertainment & Culture
+spotify,spotify,Entertainment & Culture
+oscars,Oscars,Entertainment & Culture
+reality-tv,Reality TV,Entertainment & Culture
+golden-globes,Golden Globes,Entertainment & Culture
+mrbeast,MrBeast,Entertainment & Culture
+best-of-2025,Best of 2025,Entertainment & Culture
+tweets-markets,Tweet Markets,Entertainment & Culture
+mention-markets,Mentions,Entertainment & Culture

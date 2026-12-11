@@ -1,0 +1,50 @@
+\begin{table}[width=\textwidth,pos=!htbp]
+\caption{Markout by size of the order, investors with large past gains and investors without a record.}
+\label{tab:s_size}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{}LRRRRRRRR@{}}
+\toprule
+ & \multicolumn{2}{c}{Contracts (\%)} & \multicolumn{3}{c}{Markout, 1 minute} & \multicolumn{3}{c}{Markout, 1 day} \\
+\cmidrule{2-3} \cmidrule{4-6} \cmidrule{7-9}
+Size of the order & Top & First & Top & First & Gap & Top & First & Gap \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Politics}} \\
+Below 10 dollars & 8.3 & 12.0 & 0.00 & $-$0.03 & 0.03 & $-$0.07 & $-$0.06 & $-$0.01 \\
+ &  &  &  &  & [0.02, 0.03] &  &  & [$-$0.05, 0.03] \\
+10 to 100 dollars & 14.1 & 23.5 & 0.03 & $-$0.03 & 0.06 & 0.07 & $-$0.08 & 0.15 \\
+ &  &  &  &  & [0.05, 0.07] &  &  & [0.03, 0.26] \\
+100 to 1,000 dollars & 23.0 & 26.2 & 0.10 & $-$0.06 & 0.15 & 0.33 & $-$0.16 & 0.49 \\
+ &  &  &  &  & [0.12, 0.21] &  &  & [0.22, 0.82] \\
+1,000 to 10,000 dollars & 29.6 & 22.7 & 0.14 & $-$0.08 & 0.21 & 0.45 & $-$0.24 & 0.69 \\
+ &  &  &  &  & [0.14, 0.33] &  &  & [0.34, 1.22] \\
+10,000 dollars or more & 25.1 & 15.6 & 0.10 & $-$0.09 & 0.19 & 0.58 & $-$0.43 & 1.01 \\
+ &  &  &  &  & [0.13, 0.29] &  &  & [0.69, 1.58] \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Sports}} \\
+Below 10 dollars & 4.8 & 17.6 & 0.04 & $-$0.03 & 0.07 & $-$0.02 & $-$0.06 & 0.04 \\
+ &  &  &  &  & [0.06, 0.09] &  &  & [$-$0.03, 0.09] \\
+10 to 100 dollars & 7.5 & 22.9 & 0.25 & $-$0.03 & 0.28 & 0.39 & $-$0.06 & 0.45 \\
+ &  &  &  &  & [0.23, 0.34] &  &  & [0.27, 0.67] \\
+100 to 1,000 dollars & 18.8 & 40.0 & 0.51 & $-$0.03 & 0.54 & 0.79 & $-$0.08 & 0.87 \\
+ &  &  &  &  & [0.43, 0.68] &  &  & [0.48, 1.34] \\
+1,000 to 10,000 dollars & 33.1 & 13.3 & 0.55 & $-$0.06 & 0.61 & 0.54 & $-$0.08 & 0.62 \\
+ &  &  &  &  & [0.52, 0.73] &  &  & [$-$0.36, 1.62] \\
+10,000 dollars or more & 35.9 & 6.3 & 0.15 & $-$0.18 & 0.32 & 0.58 & 0.21 & 0.37 \\
+ &  &  &  &  & [0.15, 0.50] &  &  & [$-$3.05, 3.74] \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Crypto}} \\
+Below 10 dollars & 4.8 & 15.8 & 0.04 & $-$0.03 & 0.07 & 0.16 & $-$0.13 & 0.29 \\
+ &  &  &  &  & [0.06, 0.08] &  &  & [0.20, 0.38] \\
+10 to 100 dollars & 14.2 & 15.7 & 0.09 & $-$0.08 & 0.17 & 0.26 & $-$0.32 & 0.58 \\
+ &  &  &  &  & [0.15, 0.21] &  &  & [0.44, 0.75] \\
+100 to 1,000 dollars & 34.0 & 25.1 & 0.20 & $-$0.14 & 0.33 & 0.72 & $-$0.52 & 1.24 \\
+ &  &  &  &  & [0.29, 0.39] &  &  & [0.94, 1.58] \\
+1,000 to 10,000 dollars & 41.7 & 30.5 & 0.23 & $-$0.22 & 0.44 & 0.36 & $-$0.41 & 0.76 \\
+ &  &  &  &  & [0.37, 0.54] &  &  & [0.28, 1.30] \\
+10,000 dollars or more & 5.2 & 12.9 & 0.20 & $-$0.42 & 0.61 & $-$0.19 & $-$0.19 & 0.00 \\
+ &  &  &  &  & [0.26, 1.09] &  &  & [$-$2.08, 1.46] \\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\parbox{\tblwidth}{\footnotesize\emph{Notes:} The table sorts fills by the dollar size of their order. An order is the set of fills of one taker in one contract, block and direction. The taker is the investor who sends the incoming order. Top is the group of takers with gains of 100,000 dollars or more before the fill, First the group of takers with fewer than five resolved markets. The record is the profit of the taker at resolution on all fills taken and supplied, in all resolved markets of the venue that ended at least one day before the fill. Contracts is the share of the contracts of each group in the band. Markouts are in cents per contract, 100 times the sum over the fills divided by the number of contracts traded. For a fill of $s$ contracts at price $p$, with $s$ positive when the taker buys, and a payoff $y$ of one or zero, the value at resolution is $s\,(y-p)$, the markout is $s\,(p(h)-p)$ and the remainder is $s\,(y-p(h))$. Here $p(h)$ is the price of the last trade of the contract within the horizon. If no trade follows within the horizon, the fill price stands. If the horizon reaches beyond the end of the market, $p(h)$ is the payoff. Gap is the difference between the two groups. Brackets hold 95 percent intervals from resampling events with replacement. An event is the venue's group of markets on one question. Variable definitions: see Table~A.1 of the paper.}
+\end{table}

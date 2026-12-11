@@ -1,0 +1,2 @@
+markets_dir_sha256: 999cb820a77a2c7f4f27985521f4e1d3388b92fbf3808d76ad43275a37c33410
+random_seed: 42

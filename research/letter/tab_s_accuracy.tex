@@ -1,0 +1,23 @@
+\begin{table}[width=\textwidth,pos=!htbp]
+\caption{Markout and remainder by groups formed on realized accuracy, Politics.}
+\label{tab:s_accuracy}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{}LRRRRRRR@{}}
+\toprule
+ & Takers & Volume & \multicolumn{3}{c}{Markout} & Remainder & Value \\
+\cmidrule{4-6}
+ & & (\%) & 1 minute & 1 day & 1 week & 1 day & \\
+\midrule
+High accuracy, high value per fill & 9,197 & 16.1 & $-$0.02 & 0.16 & 1.47 & 4.86 & 5.02 \\
+ &  &  & [$-$0.04, $-$0.01] & [0.01, 0.49] & [0.87, 1.89] & [2.22, 6.53] & [2.54, 6.69] \\
+Low accuracy, high volume & 26,052 & 35.8 & $-$0.06 & $-$0.32 & $-$1.46 & $-$3.02 & $-$3.34 \\
+ &  &  & [$-$0.09, $-$0.04] & [$-$0.54, $-$0.18] & [$-$1.94, $-$0.94] & [$-$4.42, $-$1.37] & [$-$4.65, $-$1.79] \\
+Other takers with ten fills or more & 461,741 & 42.6 & $-$0.01 & 0.03 & 0.10 & 0.11 & 0.14 \\
+ &  &  & [$-$0.02, $-$0.01] & [0.00, 0.08] & [$-$0.01, 0.24] & [$-$0.14, 0.32] & [$-$0.11, 0.36] \\
+Fewer than ten fills & 646,547 & 5.5 & $-$0.03 & $-$0.14 & $-$0.24 & $-$0.61 & $-$0.75 \\
+ &  &  & [$-$0.04, $-$0.02] & [$-$0.23, $-$0.06] & [$-$0.61, 0.07] & [$-$1.19, $-$0.11] & [$-$1.35, $-$0.20] \\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\parbox{\tblwidth}{\footnotesize\emph{Notes:} The table sorts takers by their accuracy over the whole sample, the share of their fills on the side of the payoff: above 60 percent with an average absolute value per fill in the top decile (high), below 50 percent with a dollar volume in the top decile (low), both among takers with ten fills or more in the sample of the thesis on which the paper is based. The taker is the investor who sends the incoming order. Takers is the number of takers in the group. Volume is the group's share of the dollars traded. All other columns are in cents per contract, 100 times the sum over the fills divided by the number of contracts traded. For a fill of $s$ contracts at price $p$, with $s$ positive when the taker buys, and a payoff $y$ of one or zero, the value at resolution is $s\,(y-p)$, the markout is $s\,(p(h)-p)$ and the remainder is $s\,(y-p(h))$. Here $p(h)$ is the price of the last trade of the contract within the horizon. If no trade follows within the horizon, the fill price stands. If the horizon reaches beyond the end of the market, $p(h)$ is the payoff. Brackets hold 95 percent intervals from resampling events with replacement. An event is the venue's group of markets on one question. Variable definitions: see Table~A.1 of the paper.}
+\end{table}

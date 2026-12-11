@@ -1,0 +1,32 @@
+\begin{table}[width=\textwidth,pos=!htbp]
+\caption{Markout and remainder by the record of the taker before the fill, Crypto.}
+\label{tab:s_crypto}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{}LRRRRRRR@{}}
+\toprule
+ & Volume & \multicolumn{3}{c}{Markout} & \multicolumn{2}{c}{Remainder} & Value \\
+\cmidrule{3-5} \cmidrule{6-7}
+ & (\%) & 1 hour & 1 day & 1 week & 1 day & 1 week & \\
+\midrule
+Fewer than five resolved markets & 27.8 & $-$0.41 & $-$0.35 & $-$0.25 & 0.11 & 0.01 & $-$0.24 \\
+ &  & [$-$0.52, $-$0.32] & [$-$0.53, $-$0.14] & [$-$0.58, 0.11] & [$-$0.17, 0.41] & [$-$0.18, 0.23] & [$-$0.58, 0.12] \\
+Loss of \$10,000 or more & 10.0 & $-$0.15 & $-$0.38 & $-$0.34 & 0.37 & 0.33 & $-$0.01 \\
+ &  & [$-$0.23, $-$0.06] & [$-$0.63, $-$0.13] & [$-$0.81, 0.15] & [$-$0.27, 0.99] & [$-$0.13, 0.79] & [$-$0.76, 0.66] \\
+Loss of \$1,000 to \$10,000 & 7.6 & $-$0.42 & $-$0.39 & $-$0.26 & 0.10 & $-$0.04 & $-$0.30 \\
+ &  & [$-$0.49, $-$0.35] & [$-$0.58, $-$0.21] & [$-$0.67, 0.19] & [$-$0.36, 0.60] & [$-$0.27, 0.21] & [$-$0.82, 0.29] \\
+Within \$1,000 of zero & 16.8 & $-$0.26 & $-$0.38 & $-$0.32 & 0.15 & 0.08 & $-$0.23 \\
+ &  & [$-$0.31, $-$0.22] & [$-$0.49, $-$0.31] & [$-$0.50, $-$0.16] & [$-$0.01, 0.32] & [$-$0.03, 0.25] & [$-$0.39, $-$0.08] \\
+Gain of \$1,000 to \$10,000 & 9.1 & $-$0.34 & $-$0.56 & $-$0.28 & 0.26 & $-$0.02 & $-$0.30 \\
+ &  & [$-$0.42, $-$0.28] & [$-$0.75, $-$0.38] & [$-$0.74, 0.09] & [$-$0.18, 0.69] & [$-$0.39, 0.30] & [$-$0.81, 0.17] \\
+Gain of \$10,000 to \$100,000 & 15.7 & 0.01 & 0.13 & 0.21 & 0.43 & 0.34 & 0.56 \\
+ &  & [$-$0.06, 0.09] & [$-$0.05, 0.32] & [$-$0.14, 0.61] & [0.04, 0.81] & [0.11, 0.59] & [0.11, 1.03] \\
+Gain of \$100,000 or more & 13.1 & 0.40 & 0.43 & 0.56 & 0.46 & 0.32 & 0.88 \\
+ &  & [0.31, 0.50] & [0.23, 0.63] & [0.10, 0.99] & [$-$0.06, 0.90] & [0.11, 0.51] & [0.38, 1.38] \\
+\addlinespace
+Top group minus first group &  & 0.80 & 0.78 & 0.82 & 0.35 & 0.31 & 1.13 \\
+ &  & [0.65, 0.98] & [0.47, 1.08] & [0.13, 1.44] & [$-$0.30, 0.92] & [$-$0.03, 0.62] & [0.39, 1.78] \\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\parbox{\tblwidth}{\footnotesize\emph{Notes:} The table sorts every fill by the record of its taker before the fill. The taker is the investor who sends the incoming order. The record is the profit of the taker at resolution on all fills taken and supplied, in all resolved markets of the venue that ended at least one day before the fill. Takers with fewer than five such markets form the first group. The row Top group minus first group is the difference between takers with gains of 100,000 dollars or more and takers with fewer than five resolved markets, with its interval from the same resampling. Volume is the group's share of the dollars traded. All other columns are in cents per contract, 100 times the sum over the fills divided by the number of contracts traded. For a fill of $s$ contracts at price $p$, with $s$ positive when the taker buys, and a payoff $y$ of one or zero, the value at resolution is $s\,(y-p)$, the markout is $s\,(p(h)-p)$ and the remainder is $s\,(y-p(h))$. Here $p(h)$ is the price of the last trade of the contract within the horizon. If no trade follows within the horizon, the fill price stands. If the horizon reaches beyond the end of the market, $p(h)$ is the payoff. Brackets hold 95 percent intervals from resampling events with replacement (5,909 clusters). Variable definitions: see Table~A.1 of the paper.}
+\end{table}
