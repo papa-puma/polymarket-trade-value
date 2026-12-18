@@ -1,0 +1,20 @@
+\begin{table}[width=\textwidth,pos=p]
+\caption{The gap between investors with large past gains and investors without a record, split at two horizons, Politics.}
+\label{tab:split}
+\footnotesize
+\begin{tabular*}{\tblwidth}{@{}LR@{\extracolsep{0pt}\hspace{0.5em}}lR@{\extracolsep{0pt}\hspace{0.5em}}lR@{\extracolsep{0pt}\hspace{0.5em}}lR@{\extracolsep{0pt}\hspace{0.5em}}l@{}}
+\toprule
+ & \multicolumn{2}{c}{Markout at $h$} & \multicolumn{2}{c}{Remainder at $h$} & \multicolumn{2}{c}{Change of the markout} & \multicolumn{2}{c}{Remainder at $h'$} \\
+From $h$ to $h'$ & \multicolumn{2}{c}{(1)} & \multicolumn{2}{c}{(2) = (3) + (4)} & \multicolumn{2}{c}{from $h$ to $h'$ (3)} & \multicolumn{2}{c}{(4)} \\
+\midrule
+1 minute to 1 hour & 0.15 & [0.12, 0.19] & 0.71 & [0.12, 1.23] & 0.29 & [0.22, 0.39] & 0.42 & [$-$0.22, 0.94] \\
+1 hour to 1 day & 0.43 & [0.34, 0.57] & 0.42 & [$-$0.22, 0.94] & 0.11 & [$-$0.06, 0.26] & 0.31 & [$-$0.31, 0.79] \\
+1 day to 1 week & 0.55 & [0.35, 0.80] & 0.31 & [$-$0.31, 0.79] & 0.18 & [$-$0.20, 0.66] & 0.13 & [$-$0.78, 0.78] \\
+1 week to 1 month & 0.73 & [0.22, 1.35] & 0.13 & [$-$0.78, 0.78] & $-$0.26 & [$-$0.78, 0.26] & 0.39 & [$-$0.24, 1.02] \\
+\midrule
+Value at resolution, (1) + (2) & 0.86 & [0.28, 1.40] & & & & & & \\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\parbox{\tblwidth}{\footnotesize\emph{Notes:} Every number is the difference between takers with gains of 100,000 dollars or more before the fill and takers with fewer than five resolved markets, in cents per contract, 100 times the sum over the fills divided by the number of contracts traded. The taker is the investor who sends the incoming order. The record of a taker is the profit at resolution on all fills taken and supplied in all resolved markets that ended at least one day before the fill. For a fill of $s$ contracts at price $p$, with $s$ positive when the taker buys, and a payoff $y$ of one or zero, the markout at $h$ is $s\,(p(h)-p)$ and the remainder is $s\,(y-p(h))$, where $p(h)$ is the price of the last trade of the contract within $h$. Applied at two horizons, Equation~(\ref{eq:split}) gives $s\,(y-p(h)) = s\,(p(h')-p(h)) + s\,(y-p(h'))$: the remainder at $h$, column (2), is the change of the markout from $h$ to $h'$, column (3), plus the remainder at $h'$, column (4). Column (3) uses prices alone, columns (2) and (4) use the outcome. At every horizon (1) + (2) is the difference in the value at resolution. Brackets hold 95 percent intervals from resampling events with replacement. An event is the venue's group of markets on one question. Variable definitions: see Table~\ref{tab:vardef}.}
+\end{table}

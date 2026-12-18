@@ -154,7 +154,7 @@ figures are formatted in `src/letter/exhibits.py` and written to `research/lette
 | Table 1, value of a fill by time after the fill | `tab_term.tex` | `term_structure_politics_main_event.csv` | `all_fills_table` |
 | Table 2, markout and remainder by the record of the investor | `tab_record.tex` | `by_record_politics_main_event.csv`, `summary_politics.json` | `group_table`, `spread_test`, `volume_and_size_tests` |
 | Figure 1, markout by past volume and sign of the record | `Figure_1.pdf` | `by_volume_politics.csv` | `volume_table` |
-| Figure 2, the gap between two groups by time after the fill | `Figure_2.pdf` | `summary_politics.json` | `spread_test` |
+| Table 3, the gap between two groups split at two horizons | `tab_split.tex` | `summary_politics.json` | `spread_test` |
 | Table S1, the samples | `tab_s_samples.tex` | `summary_<sample>.json`, `data/intermediate/letter/sample_counts_<sample>.json` | `run`, `composition` |
 | Table S2, Table 1 for Sports and Crypto | `tab_s_term.tex` | `term_structure_<sample>_main_event.csv` | `all_fills_table` |
 | Tables S3 and S4, record groups in Sports and Crypto | `tab_s_record_sports.tex`, `tab_s_record_crypto.tex` | `by_record_<sample>_main_event.csv` | `group_table` |

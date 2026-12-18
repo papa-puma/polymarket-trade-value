@@ -23,7 +23,7 @@ from src.letter.config import (  # noqa: E402
     OUTPUT_DIR,
     PAPER_DIR,
 )
-from src.letter.tables import RECORD_GROUPS, VOLUME_DECADES  # noqa: E402
+from src.letter.tables import N_BOOT, RECORD_GROUPS, VOLUME_DECADES  # noqa: E402
 
 HORIZONS = list(HORIZON_BLOCKS)
 PANEL_NAMES = {"politics": "Politics", "sports": "Sports", "crypto": "Crypto"}
@@ -128,10 +128,10 @@ def _table(label: str, title: str, colspec: str, body: list[str], notes: str, po
 def table_term_structure(keys: list[str], label: str = "tab:term", paper: bool = True) -> str:
     """All fills, one row per horizon. Table 1 of the paper holds Politics, the online appendix the other samples."""
     body = [
-        r"Horizon & Later price & \multicolumn{2}{c}{Value delivered (\%)} & Absolute markouts & "
+        r"Horizon & Later price & \multicolumn{3}{c}{Value delivered (\%)} & Absolute & "
         r"\multicolumn{2}{c}{Markout} & \multicolumn{2}{c}{Remainder} \\",
-        r"\cmidrule{3-4}",
-        r" & (\%) & All & Market ended & (\%) & \multicolumn{2}{c}{(cents per contract)} & "
+        r"\cmidrule{3-5}",
+        r" & (\%) & \multicolumn{2}{c}{All} & Market ended & markouts (\%) & \multicolumn{2}{c}{(cents per contract)} & "
         r"\multicolumn{2}{c}{(cents per contract)} \\",
     ]
     counts = []
@@ -148,17 +148,21 @@ def table_term_structure(keys: list[str], label: str = "tab:term", paper: bool =
         counts.append(size)
         body.append(r"\midrule")
         if len(keys) > 1:
-            body.append(rf"\multicolumn{{9}}{{@{{}}l}}{{\emph{{Panel {chr(65 + i)}: {PANEL_NAMES[key]}}} ({size})}} \\")
+            body.append(
+                rf"\multicolumn{{10}}{{@{{}}l}}{{\emph{{Panel {chr(65 + i)}: {PANEL_NAMES[key]}}} ({size})}} \\"
+            )
         for h in HORIZONS:
             body.append(
                 f"{HORIZON_LABELS[h].capitalize()} & {_f(100 * r[f'seen_{h}'], 1)} & "
-                f"{_f(100 * r[f'delivered_share_{h}'], 1)} & {_f(100 * r[f'ended_share_{h}'], 1)} & "
+                f"{_f(100 * r[f'delivered_share_{h}'], 1)} & "
+                f"{_ci(100 * r[f'delivered_share_{h}_lo'], 100 * r[f'delivered_share_{h}_hi'], 1)} & "
+                f"{_f(100 * r[f'ended_share_{h}'], 1)} & "
                 f"{_f(100 * r[f'gross_share_{h}'], 1)} & "
                 f"{_f(r[f'markout_{h}'])} & {_ci(r[f'markout_{h}_lo'], r[f'markout_{h}_hi'])} & "
                 f"{_f(r[f'remainder_{h}'])} & {_ci(r[f'remainder_{h}_lo'], r[f'remainder_{h}_hi'])} \\\\"
             )
         body.append(
-            f"Resolution & & 100.0 & 100.0 & 100.0 & {_f(r['value'])} & {_ci(r['value_lo'], r['value_hi'])} & & \\\\"
+            f"Resolution & & 100.0 & & 100.0 & 100.0 & {_f(r['value'])} & {_ci(r['value_lo'], r['value_hi'])} & & \\\\"
         )
     lead = "The table follows all fills of each sample."
     if len(keys) == 1:
@@ -176,7 +180,7 @@ def table_term_structure(keys: list[str], label: str = "tab:term", paper: bool =
         f"contract, {CENTS}. The row Resolution reports the value at resolution. Brackets hold 95 percent "
         f"intervals from resampling events with replacement. {EVENT} {VARDEF if paper else VARDEF_PAPER}"
     )
-    colspec = "@{}LRRRR" + PAIR + PAIR + "@{}"
+    colspec = "@{}LR" + PAIR + "RR" + PAIR + PAIR + "@{}"
     names = " and ".join(PANEL_NAMES[k] for k in keys)
     title = f"The value of a fill by time after the fill, {names}."
     return _table(label, title, colspec, body, notes, pos="p" if paper else "!htbp")
@@ -222,6 +226,63 @@ def _gap_rows(key: str, variant: str, cols: list[str], label: str = GAP_LABEL, l
     cells = [label] + [""] * (lead - 1) + [_f(sp[c]["diff"]) if c in sp else "" for c in cols]
     cis = [""] * lead + [_ci(sp[c]["lo"], sp[c]["hi"]) if c in sp else "" for c in cols]
     return [" & ".join(cells) + r" \\", " & ".join(cis) + r" \\"]
+
+
+MDE_SE = 2.8  # 1.96 + 0.84: a two-sided test at 5 percent with 80 percent power
+
+SPLIT_ROWS = [("1m", "1h"), ("1h", "1d"), ("1d", "1w"), ("1w", "1mo")]
+
+
+def table_split_gap(key: str = "politics") -> str:
+    """Table 3 of the paper: the gap in the remainder at a horizon, split at the next horizon.
+
+    The identity of the paper at two horizons h and h' gives R(h) = s (p(h') - p(h)) + R(h'), so in every
+    row the remainder at h equals the change of the markout up to h' plus the remainder at h'. The change
+    uses prices alone and is measured with far more precision than the remainder, which uses outcomes.
+    """
+    path = OUTPUT_DIR / f"summary_{key}.json"
+    if not path.exists():
+        return ""
+    sp = json.loads(path.read_text())["spread_main_event"]
+
+    def cell(name: str) -> str:
+        d = sp[name]
+        return f"{_f(d['diff'])} & {_ci(d['lo'], d['hi'])}"
+
+    body = [
+        r" & \multicolumn{2}{c}{Markout at $h$} & \multicolumn{2}{c}{Remainder at $h$} & "
+        r"\multicolumn{2}{c}{Change of the markout} & \multicolumn{2}{c}{Remainder at $h'$} \\",
+        r"From $h$ to $h'$ & \multicolumn{2}{c}{(1)} & \multicolumn{2}{c}{(2) = (3) + (4)} & "
+        r"\multicolumn{2}{c}{from $h$ to $h'$ (3)} & \multicolumn{2}{c}{(4)} \\",
+        r"\midrule",
+    ]
+    for a, b in SPLIT_ROWS:
+        label = f"{HORIZON_LABELS[a].capitalize()} to {HORIZON_LABELS[b]}"
+        body.append(
+            f"{label} & {cell(f'markout_{a}')} & {cell(f'remainder_{a}')} & "
+            f"{cell(f'drift_{a}_{b}')} & {cell(f'remainder_{b}')} \\\\"
+        )
+    body += [r"\midrule", f"Value at resolution, (1) + (2) & {cell('value')} & & & & & & \\\\"]
+    notes = (
+        "Every number is the difference between takers with gains of 100,000 dollars or more before the fill "
+        "and takers with fewer than five resolved markets, in cents per contract, "
+        f"{CENTS}. {TAKER} The record of a taker is the profit at resolution on all fills taken and supplied "
+        "in all resolved markets that ended at least one day before the fill. For a fill of $s$ contracts at "
+        "price $p$, with $s$ positive when the taker buys, and a payoff $y$ of one or zero, the markout at "
+        "$h$ is $s\\,(p(h)-p)$ and the remainder is $s\\,(y-p(h))$, where $p(h)$ is the price of the last "
+        "trade of the contract within $h$. Applied at two horizons, Equation~(\\ref{eq:split}) gives "
+        "$s\\,(y-p(h)) = s\\,(p(h')-p(h)) + s\\,(y-p(h'))$: the remainder at $h$, column (2), is the change "
+        "of the markout from $h$ to $h'$, column (3), plus the remainder at $h'$, column (4). Column (3) uses "
+        "prices alone, columns (2) and (4) use the outcome. At every horizon (1) + (2) is the difference in "
+        "the value at resolution. Brackets hold 95 percent intervals from resampling events with replacement. "
+        f"{EVENT} {VARDEF}"
+    )
+    colspec = "@{}L" + PAIR * 4 + "@{}"
+    title = (
+        "The gap between investors with large past gains and investors without a record, split at two "
+        "horizons, Politics."
+    )
+    return _table("tab:split", title, colspec, body, notes, size=r"\footnotesize")
 
 
 def table_by_record(key: str = "politics", label: str = "tab:record", variant: str = "main_event") -> str:
@@ -304,7 +365,6 @@ FIGURE_STYLES = {
 # of Arial and is a TrueType font, which matplotlib embeds without loss (the Helvetica
 # faces on this system are OpenType fonts that it embeds in a form PDF checkers warn about).
 FIGURE_VOLUME_FILE = "Figure_1.pdf"  # the paper: the markout by past volume and sign of the past profit
-FIGURE_FILE = "Figure_2.pdf"  # the paper: the gap between the top group and the newcomers by horizon
 FIGURE_GROUPS_FILE = "Figure_S1.pdf"  # the online appendix: the markout of all seven groups
 VOLUME_TICKS = ["Below\n0.01", "0.01 to\n0.1", "0.1 to\n1", "1 to\n10", "10 or\nmore"]
 FIGURE_WIDTH_MM = 140.0
@@ -390,42 +450,6 @@ def figure_volume(key: str = "politics") -> None:
     plt.close(fig)
 
 
-def figure_gaps(key: str = "politics") -> None:
-    """Figure 2: the gap between the top group and the newcomers, in the markout and in the remainder.
-
-    At every horizon the two gaps add up to the gap in the value at resolution, which is the
-    identity of the paper applied to the difference between two groups. The intervals show
-    what the text says about the two tests: the gap in the markout is measured with
-    precision, the gap in the remainder is not.
-    """
-    path = OUTPUT_DIR / f"summary_{key}.json"
-    if not path.exists():
-        return
-    sp = json.loads(path.read_text())["spread_main_event"]
-    _figure_style()
-    fig, ax = plt.subplots(figsize=(FIGURE_WIDTH_MM / 25.4, 3.55))
-    x = list(range(len(HORIZONS)))
-    ax.yaxis.grid(True, color="#e7e7e7", linewidth=0.6)
-    ax.set_axisbelow(True)
-    ax.axhline(0.0, color="#c2c2c2", linewidth=0.9)
-    series = (
-        ("markout", BLUE, "o", "-", "Gap in the markout"),
-        ("remainder", INK, "s", "--", "Gap in the remainder"),
-    )
-    for name, color, marker, ls, label in series:
-        y = [sp[f"{name}_{h}"]["diff"] for h in HORIZONS]
-        lo = [sp[f"{name}_{h}"]["lo"] for h in HORIZONS]
-        hi = [sp[f"{name}_{h}"]["hi"] for h in HORIZONS]
-        ax.fill_between(x, lo, hi, color=color, alpha=0.11, linewidth=0)
-        ax.plot(x, y, marker=marker, linestyle=ls, color=color, linewidth=1.4, markersize=5.0, label=label)
-    ax.axhline(sp["value"]["diff"], color=GRAY, linewidth=1.2, linestyle=":", label="Gap in the value at resolution")
-    _figure_axes(ax, [HORIZON_LABELS[h] for h in HORIZONS])
-    ax.legend(frameon=False, fontsize=7.5, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.20), handlelength=3.2)
-    fig.tight_layout()
-    fig.savefig(PAPER_DIR / FIGURE_FILE, metadata=PDF_METADATA)
-    plt.close(fig)
-
-
 def figure_term_structure(key: str = "politics") -> None:
     """Figure S1 of the online appendix: markout by horizon for all groups formed before the fill."""
     t = _read(f"by_record_{key}_main_event.csv")
@@ -479,6 +503,7 @@ def numbers(keys: list[str]) -> str:
         s = f"{abs(x):,.{d}f}".replace(",", "{,}")
         return f"-{s}" if x < 0 else s
 
+    add("nBoot", num(N_BOOT, 0))  # the number of resampled samples behind every interval
     for key in keys:
         path = OUTPUT_DIR / f"summary_{key}.json"
         if not path.exists():
@@ -548,6 +573,14 @@ def numbers(keys: list[str]) -> str:
         add(f"{k}ValueAllLo", bound(r["value_lo"]))
         add(f"{k}ValueAllHi", bound(r["value_hi"]))
         add(f"{k}UsdValueAllM", num(r["usd_value"] / 1e6, 1))
+        # the loss of all takers at resolution, the part of it that the markout shows after one minute,
+        # and how many times narrower the interval of that markout is than the interval of the value
+        add(f"{k}LossAll", num(-r["value"]))
+        if r["value"]:
+            add(f"{k}MarkoutOnemShareOfValue", num(100 * r["markout_1m"] / r["value"], 0))
+        if r["markout_1m_hi"] > r["markout_1m_lo"]:
+            ratio = (r["value_hi"] - r["value_lo"]) / (r["markout_1m_hi"] - r["markout_1m_lo"])
+            add(f"{k}MarkoutOnemNarrower", num(ratio, 0))
         for h in HORIZONS:
             hh = _macro_name(h)
             add(f"{k}Gross{hh}", num(100 * r[f"gross_share_{h}"], 1))
@@ -614,6 +647,9 @@ def numbers(keys: list[str]) -> str:
                 add(f"{k}Spread{v}{cc}", num(d["diff"]))
                 add(f"{k}Spread{v}{cc}Lo", bound(d["lo"]))
                 add(f"{k}Spread{v}{cc}Hi", bound(d["hi"]))
+                # the smallest gap that a test at the 5 percent level finds with 80 percent power,
+                # 2.8 standard errors, the standard error taken from the width of the 95 percent interval
+                add(f"{k}Spread{v}{cc}Mde", num(MDE_SE * (d["hi"] - d["lo"]) / (2 * 1.96), 1))
         cpath = LETTER_DIR / f"sample_counts_{key}.json"
         if cpath.exists():
             c_ = json.loads(cpath.read_text())
@@ -1081,8 +1117,8 @@ def highlights() -> list[str]:
     t = _read("term_structure_politics_main_event.csv").iloc[0]
     day = round(100 * t["delivered_share_1d"])
     items = [
-        "Binary outcomes reveal the value of every prediction-market trade at resolution",
-        "An exact identity splits this value into a markout and a later remainder",
+        "Prices alone show that the record is not yet in the price after one minute",
+        "An exact identity splits a trade's value into a markout and a later remainder",
         "The public record of an investor predicts the price move within one minute",
         "Past trading volume predicts the markout, and past profit adds to it",
         f"In political markets the price delivers {day} percent of gross value within a day",
@@ -1103,8 +1139,8 @@ def main() -> None:
     if others:
         (PAPER_DIR / "tab_s_term.tex").write_text(table_term_structure(others, label="tab:s_term", paper=False))
     (PAPER_DIR / "tab_record.tex").write_text(table_by_record("politics"))
+    (PAPER_DIR / "tab_split.tex").write_text(table_split_gap("politics"))
     figure_volume("politics")
-    figure_gaps("politics")
     figure_term_structure("politics")
     items = highlights()
     (PAPER_DIR / "highlights.txt").write_text("\n".join(items) + "\n")

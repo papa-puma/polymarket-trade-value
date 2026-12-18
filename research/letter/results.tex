@@ -6,13 +6,12 @@
 Table~\ref{tab:term} follows all fills. One day after a fill the price has delivered
 $\PoliticsDeliveredOned$ percent of the gross value at resolution
 $[\PoliticsDeliveredOnedLo, \PoliticsDeliveredOnedHi]$. At horizons up to one hour,
-where equity markets measure markouts, it has delivered less than one percent. Without
-the markets that end between October 2024 and January 2025, which hold
-$\PoliticsElectionShareValue$ percent of the gross value, the share after one day is
-$\PoliticsExqDeliveredOned$ percent
-$[\PoliticsExqDeliveredOnedLo, \PoliticsExqDeliveredOnedHi]$. After one month the share
+where equity markets measure markouts, it has delivered less than one percent. After one month the share
 is $\PoliticsDeliveredOnemo$ percent, of which $\PoliticsEndedOnemo$ points come from
-markets that have ended by then.
+markets that have ended by then. Takers lose $\PoliticsLossAll$ cents per contract at
+resolution, of which the markout after one minute shows
+$\PoliticsMarkoutOnemShareOfValue$ percent, with an interval
+$\PoliticsMarkoutOnemNarrower$ times narrower.
 
 \insertfloat{Table~\ref{tab:term}}
 
@@ -25,10 +24,8 @@ appendix, Figure~S1). One day after a fill, the price has moved
 $\PoliticsAbsNewMarkoutOned$ cents against takers without a record and
 $\PoliticsMainEventGainBigMarkoutOned$ cents in favor of the top group. The gap between
 the two groups is $\PoliticsSpreadMainEventMarkoutOned$ cents
-$[\PoliticsSpreadMainEventMarkoutOnedLo, \PoliticsSpreadMainEventMarkoutOnedHi]$. It is
-$\PoliticsSpreadMainEventMarkoutOnem$ cents
-$[\PoliticsSpreadMainEventMarkoutOnemLo, \PoliticsSpreadMainEventMarkoutOnemHi]$ after
-one minute.
+$[\PoliticsSpreadMainEventMarkoutOnedLo, \PoliticsSpreadMainEventMarkoutOnedHi]$ and
+statistically highly significant.
 
 \insertfloat{Table~\ref{tab:record}}
 
@@ -90,30 +87,32 @@ end on the same day and these days are resampled (online appendix, Table~S6).
 
 The gap in the value at resolution between the top group and the takers without a
 record is $\PoliticsSpreadMainEventValue$ cents
-$[\PoliticsSpreadMainEventValueLo, \PoliticsSpreadMainEventValueHi]$. Its interval
-includes zero when all markets that end on the same day form one cluster,
-$[\PoliticsSpreadMainDayValueLo, \PoliticsSpreadMainDayValueHi]$, and without the ten
-largest accounts,
-$[\PoliticsSpreadNotopEventValueLo, \PoliticsSpreadNotopEventValueHi]$.
+$[\PoliticsSpreadMainEventValueLo, \PoliticsSpreadMainEventValueHi]$.
 
-\insertfloat{Figure~\ref{fig:gaps}}
+\insertfloat{Table~\ref{tab:split}}
 
-Does the price at a horizon hold what the record says? One minute after the fill, it
-does not. The gap in the markout grows by $\PoliticsSpreadMainEventDriftOnemOneh$ cents
+Does the price at a horizon hold what the record says? Table~\ref{tab:split} splits the
+gap in the remainder at each horizon into the change of the gap in the markout up to the
+next horizon, from prices alone, and the gap in the remainder there. After one minute,
+the price does not. The gap in the markout grows by
+$\PoliticsSpreadMainEventDriftOnemOneh$ cents
 $[\PoliticsSpreadMainEventDriftOnemOnehLo, \PoliticsSpreadMainEventDriftOnemOnehHi]$
 within the next hour, and the gap in the remainder after one minute is
 $\PoliticsSpreadMainEventRemainderOnem$ cents
-$[\PoliticsSpreadMainEventRemainderOnemLo, \PoliticsSpreadMainEventRemainderOnemHi]$
-(Figure~\ref{fig:gaps}). After one day the gap in the remainder is
+$[\PoliticsSpreadMainEventRemainderOnemLo, \PoliticsSpreadMainEventRemainderOnemHi]$.
+After one day the gap in the markout grows by $\PoliticsSpreadMainEventDriftOnedOnew$
+cents $[\PoliticsSpreadMainEventDriftOnedOnewLo, \PoliticsSpreadMainEventDriftOnedOnewHi]$
+in the following week, and the gap in the remainder is
 $\PoliticsSpreadMainEventRemainderOned$ cents
-$[\PoliticsSpreadMainEventRemainderOnedLo, \PoliticsSpreadMainEventRemainderOnedHi]$,
-and the gap in the markout grows by $\PoliticsSpreadMainEventDriftOnedOnew$ cents
-$[\PoliticsSpreadMainEventDriftOnedOnewLo, \PoliticsSpreadMainEventDriftOnedOnewHi]$ in
-the following week (online appendix, Table~S10). Neither is distinguishable from zero,
-but both intervals admit a gap as large as the gap in the markout after one day.
+$[\PoliticsSpreadMainEventRemainderOnedLo, \PoliticsSpreadMainEventRemainderOnedHi]$.
+Neither is distinguishable from zero,
+but the test with the outcome detects only gaps of about
+$\PoliticsSpreadMainEventRemainderOnedMde$ cents or more, larger than the gap in the
+markout after one day.
 Without the months of the 2024 election the gap in the markout still grows in the
 following week, by $\PoliticsSpreadExqFourEventDriftOnedOnew$ cents
-$[\PoliticsSpreadExqFourEventDriftOnedOnewLo, \PoliticsSpreadExqFourEventDriftOnedOnewHi]$.
+$[\PoliticsSpreadExqFourEventDriftOnedOnewLo, \PoliticsSpreadExqFourEventDriftOnedOnewHi]$
+(online appendix, Table~S10).
 
 \subsection{Robustness and other markets}
 

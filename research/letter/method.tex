@@ -18,13 +18,12 @@ together
 $\PoliticsCutShareUsd$ percent of the dollars traded. Trading before an outcome that
 becomes known earlier stays in the sample. The sample holds
 $\nPoliticsFillsM$ million fills in $\nPoliticsMarkets$ markets, which the venue groups
-into $\nPoliticsEvents$ events (online appendix, Section~S1). Section~S2 applies the
-same rules to sports and to cryptocurrency markets.
+into $\nPoliticsEvents$ events (online appendix, Section~S1).
 
 \subsection{The split}
 
-Consider a fill of signed size $s$ at price $p$, where $s$ is positive when the taker
-buys. The contract resolves to $y$, one or zero. A position held to resolution earns
+Consider a fill of signed size $s$ at price $p$, where $s$ is positive (negative) when the taker
+buys (sells). The contract resolves to $y$, one or zero. A position held to resolution earns
 $V = s\,(y - p)$, which we call the value at resolution. Let $p(h)$ be the price of the
 contract a time $h$ after the fill. Then
 \begin{equation}
@@ -47,10 +46,10 @@ direction of a fill cancels in this share.
 It is the part of the distance between fill price and outcome that the price covers
 within $h$.
 
-With the sign reversed, the markout is the realized spread of equity microstructure
+With the sign reversed, the markout is the realized half-spread of equity microstructure
 \citep{huangStoll1996}, carried to the end of the market. \citet{akey2026quotes} measure
 it on this venue against quotes for five weeks of 2026, whereas our prices are trade
-prices. The split is an arithmetic identity
+prices. The split is an arithmetic identity, like the decomposition of the effective spread
 \citep{hendershottJonesMenkveld2011}. It says when the price delivers the value of a
 position. It is silent on who or what moved the price, which includes later orders of
 the same taker and of others who can read the same record.
@@ -62,9 +61,9 @@ profit at resolution on all fills taken and supplied, in all markets of the venu
 ended at least one day before the fill. Takers
 with fewer than five such markets form one group, the takers without a record. The
 others fall into six bands of profit, and takers with gains of \$100{,}000 or more form
-the top group. Groups formed on realized accuracy over the
-sample, as in the thesis chapter behind this paper, show the selection in their
-remainder (online appendix, Section~S6).
+the top group. Groups formed instead on accuracy over the
+whole sample select on outcomes, which shows in their remainder (online appendix,
+Section~S6).
 
 A profit of \$100{,}000 requires a large volume, so the top group also holds the takers
 who have traded most. We therefore separate past profit from past volume, the dollar
@@ -78,13 +77,12 @@ If the price at $h$ holds what the record of the taker says about the outcome, t
 remainder does not differ between groups formed before the fill. This is a test of
 prices against outcomes, as in \citet{elaadReadeSingleton2020} for betting odds,
 conditioned on who traded. We compare groups, because the level of the remainder also
-reflects that prices are too high for unlikely outcomes
+reflects that prices are too high for unlikely outcomes in political markets
 \citep{restocchi2019, cardozoRivero2026}. A second test uses prices alone. If the price
 at $h$ holds what the record says, the markout does not grow faster for one group than
 for the other after $h$.
 
-The outcomes of the markets of one event are decided together, so all intervals come
-from resampling events with replacement. Sums over a group are in cents per contract,
-100 times the sum divided by the number of contracts traded. The analysis code,
-including the code that draws the figures, was written with the assistance of Claude
-Code by Anthropic (models Claude Fable 5.2 and Claude Opus 5.5).
+The outcomes of the markets of one event are decided together, so all intervals in square
+brackets are 95 percent intervals from resampling events with replacement
+$\nBoot$ times. Sums over a group are in cents per contract,
+100 times the sum divided by the number of contracts traded. 
