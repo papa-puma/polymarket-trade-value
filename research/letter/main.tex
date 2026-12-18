@@ -51,29 +51,16 @@ resolution is observed. The ledger of Polymarket also shows every investor's pas
 trades. We split the value of a trade exactly into a markout, the part the price
 delivers within a fixed time after the trade, and a remainder. In $\nPoliticsFillsM$
 million trades in political markets, the price delivers only
-$\PoliticsDeliveredOnedRound$ percent of gross value within a day (95 percent interval
-$\PoliticsDeliveredOnedLo$ to $\PoliticsDeliveredOnedHi$). Yet the investor's
+$\PoliticsDeliveredOnedRound$ percent of gross value within a day. Yet the investor's
 public record predicts the markout. Between investors with past gains of 100,000 dollars or
 more and investors with fewer than five resolved markets, the gap is
-$\PoliticsSpreadMainEventMarkoutOnem$ cents per contract after one minute
-($\PoliticsSpreadMainEventMarkoutOnemLo$ to $\PoliticsSpreadMainEventMarkoutOnemHi$) and
-$\PoliticsSpreadMainEventMarkoutOned$ cents after one day
-($\PoliticsSpreadMainEventMarkoutOnedLo$ to $\PoliticsSpreadMainEventMarkoutOnedHi$).
-The investor's own later trades, order size and the market and day of the trade do not
-explain it. With the sign of past profit held fixed, investors who have traded 1
-million dollars or more are ahead of those who have traded less by
-$\PoliticsSpreadSamesignEventMarkoutOnem$
-cents after one minute
-($\PoliticsSpreadSamesignEventMarkoutOnemLo$ to $\PoliticsSpreadSamesignEventMarkoutOnemHi$)
-and $\PoliticsSpreadSamesignEventMarkoutOned$ cents after one day
-($\PoliticsSpreadSamesignEventMarkoutOnedLo$ to $\PoliticsSpreadSamesignEventMarkoutOnedHi$).
-With past volume held fixed, investors with past gains are ahead of investors with past
-losses by $\PoliticsSpreadSamevolEventMarkoutOnem$ cents
-($\PoliticsSpreadSamevolEventMarkoutOnemLo$ to $\PoliticsSpreadSamevolEventMarkoutOnemHi$)
-and $\PoliticsSpreadSamevolEventMarkoutOned$ cents
-($\PoliticsSpreadSamevolEventMarkoutOnedLo$ to $\PoliticsSpreadSamevolEventMarkoutOnedHi$).
+$\PoliticsSpreadMainEventMarkoutOnem$ cents per contract after one minute and
+$\PoliticsSpreadMainEventMarkoutOned$ cents after one day.
+Controlling for past volume, investors with past gains are ahead of investors with past
+losses by $\PoliticsSpreadSamevolEventMarkoutOnem$ cents after one minute
+and $\PoliticsSpreadSamevolEventMarkoutOned$ cents after one day.
 One minute after a trade the price does not yet hold what the record says. After one day
-we can no longer reject that it does, although the tests are weak.
+only gaps above $\PoliticsSpreadMainEventRemainderOnedMde$ cents, larger than the markout gap, would be detected.
 \end{abstract}
 
 \begin{highlights}
